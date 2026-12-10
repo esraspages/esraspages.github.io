@@ -12,63 +12,7 @@
     <meta name="theme-color" content="#e7e4db" />
     <link rel="canonical" href="https://esraspages.github.io/" />
 
-    <section style="text-align:center; padding:40px 20px;">
-  <a href="articles.html" class="btn-articles">
-  <span>Read my articles</span>
-  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a>
-        .btn-articles {
-  --btn-bg: #17212B;
-  --btn-text: #FFFFFF;
-  --btn-accent: #4A47C8;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 28px;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  border-radius: 999px;
-  border: 1.5px solid var(--btn-bg);
-  box-shadow: 0 1px 2px rgba(23, 33, 43, 0.12);
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.btn-articles svg {
-  transition: transform 0.25s ease;
-}
-
-.btn-articles:hover {
-  background: transparent;
-  color: var(--btn-bg);
-  box-shadow: 0 6px 18px rgba(23, 33, 43, 0.14);
-  transform: translateY(-2px);
-}
-
-.btn-articles:hover svg {
-  transform: translateX(4px);
-}
-
-.btn-articles:active {
-  transform: translateY(0);
-}
-
-.btn-articles:focus-visible {
-  outline: 3px solid var(--btn-accent);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-articles, .btn-articles svg { transition: none; }
-  .btn-articles:hover, .btn-articles:hover svg { transform: none; }
-}
-</section>
-
+    
     <!-- Social sharing (LinkedIn, X, Slack previews) -->
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Esra Arslan — Content, Language &amp; Data" />
@@ -1381,7 +1325,61 @@
                 content: '';
             }
         }
+                /* ARTICLES BUTTON */
+        .articles-cta {
+            display: flex;
+            justify-content: center;
+            padding-top: 3rem;
+        }
+
+        .btn-articles {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.95rem 1.9rem;
+            background: var(--accent);
+            color: var(--surface);
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            border: 1.5px solid var(--accent);
+            border-radius: 999px;
+            transition: background 0.25s ease, color 0.25s ease,
+                transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-articles svg {
+            transition: transform 0.25s ease;
+        }
+
+        .btn-articles:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(47, 88, 93, 0.16);
+        }
+
+        .btn-articles:hover svg {
+            transform: translateX(4px);
+        }
+
+        .btn-articles:active {
+            transform: translateY(0);
+        }
+
+        .btn-articles:focus-visible {
+            outline: 3px solid var(--accent-dim);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-articles,
+            .btn-articles svg {
+                transition: none;
     </style>
+    
 </head>
 
 <body>
