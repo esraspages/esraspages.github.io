@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Websites Get Paid for Recommending Things (And How You Can Too)</title>
+<meta name="claude:search" content="An evergreen beginner's guide to affiliate marketing. Explains who is involved, how tracked links and commissions work, and the main payment models. Includes a money-flow infographic, a comparison table and an earnings calculator. Also known as a how-to on earning commission from recommendations.">
+<style>
+:root{--bg:#f7f9fb;--ink:#14202b;--mute:#52616f;--card:#ffffff;--line:#d9e2ea;--teal:#0e7c86;--amber:#e8a317;--tint:#e6f3f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1820;--ink:#e8eef3;--mute:#9fb0be;--card:#16222d;--line:#2a3b49;--teal:#4cc3cd;--amber:#f2b84b;--tint:#16303a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1820;--ink:#e8eef3;--mute:#9fb0be;--card:#16222d;--line:#2a3b49;--teal:#4cc3cd;--amber:#f2b84b;--tint:#16303a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1{font:700 clamp(30px,6vw,46px)/1.12 Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
+h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;margin:48px 0 12px}
+.sub{color:var(--mute);font-size:19px;margin:0 0 28px}
+p{margin:0 0 16px;max-width:68ch}
+.lead{font-size:19px}
+blockquote{margin:36px 0;padding:6px 0 6px 20px;border-left:4px solid var(--amber);font:italic 600 24px/1.35 Georgia,serif}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{background:var(--tint)}
+ul{padding-left:22px;margin:0 0 16px}li{margin-bottom:8px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:16px}
+.row label{font-weight:600}.row output{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700}
+.row input{grid-column:1/-1;width:100%;accent-color:var(--teal)}
+.res{background:var(--tint);border-radius:10px;padding:16px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.res b{display:block;font:700 30px/1.1 Georgia,serif;color:var(--teal)}
+.res span{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.pairs{display:grid;gap:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>How Websites Get Paid for Recommending Things (And How You Can Too)</h1>
+<p class="sub">A plain-English guide to commissions, tracking, and building a site readers trust.</p>
+
+<p class="lead">You’ve probably clicked an affiliate link this week without noticing. The “best laptops under $800” list, the newsletter recommending a tool, the creator’s “link in bio”: plenty of them earn a cut when you buy. That’s affiliate marketing, and it’s been quietly running the web for decades.</p>
+
+<h2>Who’s involved</h2>
+<p>There are three sides to every deal. The <b>merchant</b> sells something and wants customers. The <b>affiliate</b>, whether a blogger, reviewer, or creator, recommends it to an audience. The <b>customer</b> clicks a special link and buys. Often a network sits in the middle to track clicks and handle payments.</p>
+
+<h2>How the money moves</h2>
+<figure class="fig">
+<svg viewBox="0 0 640 170" role="img" aria-label="Flow: affiliate publishes a tracked link, reader clicks, cookie records the source, customer buys, merchant pays commission">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" text-anchor="middle" fill="var(--ink)">
+<rect x="6" y="40" width="130" height="64" rx="10" fill="var(--tint)" stroke="var(--teal)"/><text x="71" y="68" font-weight="700">1. Affiliate</text><text x="71" y="88">posts a tracked link</text>
+<rect x="176" y="40" width="130" height="64" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="241" y="68" font-weight="700">2. Reader</text><text x="241" y="88">clicks the link</text>
+<rect x="346" y="40" width="130" height="64" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="411" y="68" font-weight="700">3. Customer</text><text x="411" y="88">buys or signs up</text>
+<rect x="506" y="40" width="130" height="64" rx="10" fill="var(--tint)" stroke="var(--amber)" stroke-width="2"/><text x="571" y="68" font-weight="700">4. Merchant</text><text x="571" y="88">pays commission</text>
+<g stroke="var(--mute)" stroke-width="2" marker-end="url(#a)"><line x1="138" y1="72" x2="172" y2="72"/><line x1="308" y1="72" x2="342" y2="72"/><line x1="478" y1="72" x2="502" y2="72"/></g>
+<text x="241" y="134" fill="var(--mute)">A cookie records where</text><text x="241" y="152" fill="var(--mute)">the visit came from</text>
+<text x="571" y="134" fill="var(--mute)">Paid after a short</text><text x="571" y="152" fill="var(--mute)">validation period</text>
+</g></svg>
+<figcaption>The tracked link is what connects a recommendation to a payment.</figcaption>
+</figure>
+<p>If the reader buys within the tracking window, the affiliate gets the credit. The merchant pays out after a short waiting period to make sure the sale sticks.</p>
+
+<h2>How you get paid</h2>
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th>What you earn</th><th>Works best for</th></tr></thead>
+<tbody>
+<tr><td>Revenue share</td><td>A percentage of the sale, or of ongoing customer spend</td><td>Subscriptions and repeat purchases</td></tr>
+<tr><td>CPA (cost per action)</td><td>A flat fee per sign-up, lead, or first purchase</td><td>Services with a clear first action</td></tr>
+<tr><td>CPC (cost per click)</td><td>A small payment per visitor</td><td>High-traffic pages (rarer today)</td></tr>
+<tr><td>Hybrid</td><td>A flat fee plus a percentage</td><td>Balancing quick payoff and long-term income</td></tr>
+</tbody></table></div>
+
+<blockquote>Hype might get a click, but honesty gets repeat readers.</blockquote>
+
+<h2>What actually works</h2>
+<p>Trust is the whole game. People follow advice from sites that admit a product’s flaws, show they’ve really tested it, and are upfront about earning commission.</p>
+<p>Write about what people already search for: “best X for Y,” “X vs Y,” “is X worth it?” Make the page easy to use, with a clear comparison table and a straight verdict. Then keep checking the numbers. Traffic, click-through rate, and earnings per visitor show which pages need work.</p>
+
+<h2>Try the math</h2>
+<p>Move the sliders to see how small changes add up. These are example numbers, not a promise of income.</p>
+<div class="calc" id="calc">
+<div class="row"><label for="v">Monthly visitors</label><output id="vo"></output><input id="v" type="range" min="500" max="100000" step="500" value="10000"></div>
+<div class="row"><label for="c">Click-through rate on affiliate links</label><output id="co"></output><input id="c" type="range" min="0.5" max="10" step="0.5" value="3"></div>
+<div class="row"><label for="s">Conversion rate (clicks that buy)</label><output id="so"></output><input id="s" type="range" min="0.5" max="15" step="0.5" value="5"></div>
+<div class="row"><label for="m">Commission per sale ($)</label><output id="mo"></output><input id="m" type="range" min="5" max="200" step="5" value="40"></div>
+<div class="res" aria-live="polite">
+<div><b id="r1"></b><span>sales per month</span></div>
+<div><b id="r2"></b><span>earned per month</span></div>
+<div><b id="r3"></b><span>earned per year</span></div>
+</div>
+</div>
+<p class="note">Formula: visitors × click-through rate × conversion rate × commission.</p>
+
+<h2>Mistakes that cost you</h2>
+<ul>
+<li>Recommending something only because the commission is high.</li>
+<li>Hiding that you earn from the link. In the US, the FTC expects a clear disclosure near the links.</li>
+<li>Leaving old pages alone. Prices and features change, and readers notice.</li>
+<li>Depending on one traffic source or one merchant. If it disappears, so does your income.</li>
+</ul>
+
+<h2>So, is it worth it?</h2>
+<p>It’s slow at first. Rankings and trust take months to build. But one useful, well-kept page can keep earning for years. Think of it as running a small content business, not finding a shortcut.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var f=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function up(){
+var v=+$('v').value,c=+$('c').value,s=+$('s').value,m=+$('m').value;
+$('vo').textContent=v.toLocaleString('en-US');$('co').textContent=c+'%';$('so').textContent=s+'%';$('mo').textContent=f.format(m);
+var sales=v*c/100*s/100,mo=sales*m;
+$('r1').textContent=(Math.round(sales*10)/10).toLocaleString('en-US');
+$('r2').textContent=f.format(mo);$('r3').textContent=f.format(mo*12);
+}
+['v','c','s','m'].forEach(function(i){$(i).addEventListener('input',up)});up();
+})();
+</script>
+</body>
+</html>
