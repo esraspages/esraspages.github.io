@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The prediction machine: what brains and language models share, and what they don’t</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F5F7;
+  --card: #FFFFFF;
+  --ink: #17212B;
+  --muted: #55626F;
+  --line: #D3DAE1;
+  --human: #1E7F74;
+  --human-soft: #DDF0ED;
+  --model: #4A47C8;
+  --model-soft: #E4E3F8;
+  --warn: #B07A00;
+  --warn-soft: #FBEFD0;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181F;
+    --card: #1A222B;
+    --ink: #E8EDF2;
+    --muted: #9AA7B4;
+    --line: #2E3A46;
+    --human: #5CC7B8;
+    --human-soft: #17302D;
+    --model: #A3A1FF;
+    --model-soft: #25254A;
+    --warn: #F0BE55;
+    --warn-soft: #3A2E10;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 56px 22px 40px; }
+.wide { max-width: 920px; margin: 32px auto; padding: 0 22px; }
+h1 {
+  font-weight: 600;
+  font-size: clamp(2.05rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+}
+.dek { font-style: italic; color: var(--muted); font-size: 1.3rem; line-height: 1.45; margin: 0 0 14px; }
+.byline { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 0 0 40px; }
+h2 { font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; margin: 44px 0 10px; }
+p { margin: 0 0 1.1em; }
+sup { font-family: var(--sans); font-size: 0.7em; }
+sup a, a { color: var(--model); }
+sup a { text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--model); outline-offset: 2px; border-radius: 2px; }
+
+figure.info {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 26px 20px;
+  font-family: var(--sans);
+}
+figure.info h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+figure.info .sub { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+/* Graphic 1: prediction loop */
+.loopgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.stackdiag { display: grid; grid-template-columns: 1fr; gap: 0; }
+.layer { border: 1.5px solid var(--model); background: var(--model-soft); border-radius: 12px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.4; }
+.layer b { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.layer.low { border-color: var(--human); background: var(--human-soft); }
+.flows { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 4px; font-size: 0.88rem; line-height: 1.35; }
+.flows div { padding: 8px 10px; border-radius: 8px; text-align: center; }
+.flows .dn { color: var(--model); border: 1.5px dashed var(--model); }
+.flows .up { color: var(--warn); border: 1.5px dashed var(--warn); }
+.flows span { display: block; font-size: 1.15rem; line-height: 1.1; }
+.cases { display: grid; gap: 12px; }
+.case { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.45; }
+.case b { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 3px; color: var(--muted); }
+
+/* Graphic 2: timeline */
+.tl { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
+.tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.tl li { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 7px 0 11px; font-size: 0.95rem; line-height: 1.45; }
+.tl li::before { content: ""; position: absolute; left: -26px; top: 13px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--card); }
+.tl li.idea::before { background: var(--model); }
+.tl li.ev::before { background: var(--human); }
+.tl li.ch::before { background: var(--warn); }
+.tl .yr { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tl .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+.tl .idea .tag { background: var(--model-soft); color: var(--model); }
+.tl .ev .tag { background: var(--human-soft); color: var(--human); }
+.tl .ch .tag { background: var(--warn-soft); color: var(--warn); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* Graphic 3: shared principles */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pcard { border: 1.5px solid var(--human); background: var(--human-soft); border-radius: 12px; padding: 14px 15px; font-size: 0.93rem; line-height: 1.45; }
+.pcard b { display: block; font-size: 1rem; margin-bottom: 4px; }
+.note { margin-top: 16px; border: 1.5px dashed var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.45; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 16px; font-size: 0.93rem; }
+.facts div b { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* Graphic 4: prediction horizon */
+.sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--serif); font-size: 1.15rem; margin-bottom: 4px; }
+.sentence .w { padding: 3px 9px; border-radius: 6px; background: color-mix(in srgb, var(--line) 50%, transparent); }
+.sentence .g { padding: 3px 11px; border-radius: 6px; border: 2px dashed var(--model); color: var(--model); font-weight: 600; }
+.sentence-note { font-size: 0.82rem; color: var(--muted); margin: 0 0 22px; }
+.hz { display: grid; grid-template-columns: 74px repeat(8, 1fr); gap: 5px; align-items: center; font-size: 0.8rem; }
+.hz .rowlab { font-weight: 600; font-size: 0.85rem; }
+.hz .cell { height: 34px; border-radius: 6px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.78rem; }
+.hz .head { text-align: center; color: var(--muted); font-size: 0.78rem; }
+.hz .m { background: var(--model); border-color: var(--model); color: #fff; font-weight: 600; }
+.hz .b1 { background: var(--human); border-color: var(--human); color: #fff; font-weight: 600; }
+.hz .b2 { background: color-mix(in srgb, var(--human) 70%, var(--card)); border-color: transparent; color: #fff; }
+.hz .b3 { background: color-mix(in srgb, var(--human) 48%, var(--card)); border-color: transparent; color: var(--ink); }
+.hz .b4 { background: color-mix(in srgb, var(--human) 28%, var(--card)); border-color: transparent; color: var(--ink); }
+.hzlab { grid-column: 1 / -1; font-size: 0.82rem; color: var(--muted); margin: -1px 0 8px 79px; }
+.hzgap { grid-column: 1 / -1; height: 8px; }
+
+/* Graphic 5: scorecard */
+.score { display: grid; gap: 10px; }
+.srow { display: grid; grid-template-columns: 150px 1fr; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; align-items: start; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { background: var(--human-soft); color: var(--human); }
+.chip.dis { background: var(--warn-soft); color: var(--warn); }
+.chip.op { background: var(--model-soft); color: var(--model); }
+.srow .claim { font-size: 0.95rem; line-height: 1.45; }
+.srow .src { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+ul.take { padding-left: 1.2em; margin: 0 0 1.1em; }
+ul.take li { margin-bottom: 0.6em; }
+.limits { font-family: var(--sans); font-size: 0.97rem; line-height: 1.55; border-left: 4px solid var(--warn); background: var(--card); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 8px 0 28px; }
+.limits ul { margin: 8px 0 0; padding-left: 1.1em; }
+.limits li { margin-bottom: 6px; }
+ol.refs { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--muted); padding-left: 1.3em; }
+ol.refs li { margin-bottom: 8px; }
+ol.refs a { word-break: break-word; }
+
+@media (max-width: 680px) {
+  body { font-size: 1.0625rem; }
+  figure.info { padding: 20px 16px 16px; }
+  .loopgrid { grid-template-columns: 1fr; gap: 20px; }
+  .three { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 1fr; gap: 8px; }
+  .hz { grid-template-columns: 54px repeat(8, 1fr); gap: 3px; }
+  .hz .cell { height: 30px; font-size: 0.68rem; }
+  .hz .head { font-size: 0.68rem; }
+  .hzlab { margin-left: 59px; }
+  .tl li { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <h1>The prediction machine: what brains and language models share, and what they don’t</h1>
+  <p class="dek">Both are said to work by guessing what comes next. It’s a useful idea, and a lot less settled than it sounds.</p>
+  <p class="byline">By Esra Arslan</p>
+
+  <h2>Finish the sentence</h2>
+  <p>Language models are built to answer one question over and over: given these words, what comes next? In one 2022 study, GPT-2’s top guess for “our story begins deep in the…” was “ocean.”<sup><a href="#r5">5</a></sup></p>
+  <p>People seem to be doing something related while they read. In 1980, Marta Kutas and Steven Hillyard reported that a word that completes a sentence in a nonsensical way triggers a distinct brain wave about 400 milliseconds after it appears, now called the N400.<sup><a href="#r1">1</a></sup> A follow-up in 1984 linked that response to how expected the word was.<sup><a href="#r2">2</a></sup> The brain, it seems, has a view about what should come next, and notices when it’s wrong.</p>
+
+  <h2>An old idea about brains</h2>
+  <p>In 1999, Rajesh Rao and Dana Ballard proposed that feedback connections in the visual cortex carry predictions from higher levels down to lower ones, and that some neurons signal the leftover error between prediction and input.<sup><a href="#r3">3</a></sup> In 2013, philosopher Andy Clark reviewed this family of ideas and argued the brain is essentially a prediction machine: it matches incoming signals against top-down expectations and works to shrink the mismatch, which ties perception and action together.<sup><a href="#r4">4</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g1t">
+    <h3 id="g1t">The predict, compare, update loop</h3>
+    <p class="sub">The core move of predictive coding, in the visual cortex and in a language model.</p>
+    <div class="loopgrid">
+      <div class="stackdiag">
+        <div class="layer"><b>Higher level</b>A model of what is probably going on</div>
+        <div class="flows">
+          <div class="dn"><span aria-hidden="true">↓</span>Predictions go down</div>
+          <div class="up"><span aria-hidden="true">↑</span>Prediction errors go up</div>
+        </div>
+        <div class="layer low"><b>Lower level</b>What actually arrives: light, sound, words</div>
+      </div>
+      <div class="cases">
+        <div class="case"><b>In the visual cortex (Rao &amp; Ballard, 1999)</b>Feedback carries predictions down. Some neurons act as detectors of the residual error between input and prediction.<sup><a href="#r3">3</a></sup></div>
+        <div class="case"><b>In a language model (as described by Goldstein et al.)</b>A confident guess about the next word is made before the word arrives. After it arrives, the confidence is used to work out how surprising it was.<sup><a href="#r5">5</a></sup></div>
+      </div>
+    </div>
+    <figcaption>Simplified from Rao &amp; Ballard (1999)<sup><a href="#r3">3</a></sup> and Clark (2013).<sup><a href="#r4">4</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>A model built to guess the next word</h2>
+  <p>A 2022 study in <em>Nature Neuroscience</em> put people and a language model on the same task. Fifty participants went through a 30-minute podcast transcript one word at a time, guessing each next word. Given enough context, their guesses matched GPT-2’s.<sup><a href="#r5">5</a></sup> The authors argue brains and these models share three core principles, while stressing that the internal machinery is not the same.<sup><a href="#r5">5</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g2t">
+    <h3 id="g2t">What the authors say brains and language models share</h3>
+    <p class="sub">Three computational principles, from the same text people and GPT-2 were given.</p>
+    <div class="three">
+      <div class="pcard"><b>Predict before the word</b>Both make continuous, context-dependent next-word predictions before each word arrives.</div>
+      <div class="pcard"><b>Measure the surprise</b>Both compare that prediction with the word that actually comes, producing a surprise signal.</div>
+      <div class="pcard"><b>Represent in context</b>Both build a meaning for each word that depends on the words around it.</div>
+    </div>
+    <div class="facts">
+      <div><b>50</b>people guessing word by word</div>
+      <div><b>30 min</b>of podcast transcript</div>
+    </div>
+    <div class="note"><strong>The authors’ own caveat:</strong> the internal word-processing mechanisms are not the same in the brain and in language models. What’s shared is the computational principles.</div>
+    <figcaption>Goldstein et al. (2022), <em>Nature Neuroscience</em>.<sup><a href="#r5">5</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <p>Other work points the same way. A 2021 study in <em>PNAS</em> found that models that were better at predicting the next word also did better at predicting brain recordings, and that this link held for next-word prediction but not for other language tasks.<sup><a href="#r6">6</a></sup> A 2022 study in <em>Communications Biology</em> found that how brain-like a model is depends mainly on how well it predicts words from context, though the authors’ title is careful: brains and algorithms <em>partially</em> converge.<sup><a href="#r7">7</a></sup></p>
+
+  <h2>Where the analogy gets shaky</h2>
+  <p><strong>Brains may predict further, and at several levels.</strong> A 2023 study in <em>Nature Human Behaviour</em> scanned 304 people listening to about 26 minutes of stories. Its results suggest the brain predicts over multiple timescales, with higher areas looking further ahead and at more abstract content, up to about eight words. Adding long-range, multi-level predictions to a model improved how well it mapped onto brain activity.<sup><a href="#r8">8</a></sup> Language models, by contrast, are mostly trained on the very next word.</p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g3t">
+    <h3 id="g3t">How far ahead does each one look?</h3>
+    <p class="sub">The training objective of a language model versus the prediction range reported for the brain.</p>
+    <div class="sentence" aria-label="Example sentence: our story begins deep in the, with the model's top guess ocean">
+      <span class="w">Our</span><span class="w">story</span><span class="w">begins</span><span class="w">deep</span><span class="w">in</span><span class="w">the</span><span class="g">ocean?</span>
+    </div>
+    <p class="sentence-note">GPT-2’s top-one guess for this sentence, as shown in Goldstein et al. (2022).<sup><a href="#r5">5</a></sup></p>
+    <div class="hz" role="img" aria-label="A language model's training objective covers the next word only. The brain, per the 2023 study, shows predictions up to about eight words ahead, with the farthest being the most abstract.">
+      <div></div>
+      <div class="head">+1</div><div class="head">+2</div><div class="head">+3</div><div class="head">+4</div><div class="head">+5</div><div class="head">+6</div><div class="head">+7</div><div class="head">+8</div>
+      <div class="rowlab">Language model</div>
+      <div class="cell m">next</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="hzgap"></div>
+      <div class="rowlab">Brain</div>
+      <div class="cell b1">near</div><div class="cell b1"></div><div class="cell b2"></div><div class="cell b2"></div><div class="cell b3"></div><div class="cell b3"></div><div class="cell b4"></div><div class="cell b4">far</div>
+    </div>
+    <p class="hzlab">Darker means shorter-range, more concrete predictions; lighter means longer-range, more abstract.</p>
+    <figcaption>Caucheteux, Gramfort &amp; King (2023). The “up to about eight words” figure comes from the paper’s fMRI analysis and rests on predictive coding theory; the shading is a schematic, not measured values.<sup><a href="#r8">8</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <p><strong>A good fit doesn’t prove the brain predicts.</strong> Richard Antonello and Alexander Huth argued in 2024 that language models may fit brain data so well because predicting words pushes them to learn lots of useful linguistic features, which the brain also represents. In their view, that fit doesn’t favor predictive coding over other explanations, though the brain may still do it.<sup><a href="#r9">9</a></sup></p>
+  <p>In 2026, a team at the Donders Institute reanalyzed the kind of data used to claim the brain encodes words before they’re heard. According to a commentary in <em>eLife</em>, they found the same apparent “pre-word” signal in systems that cannot predict anything, because language itself has dependencies running in both directions between neighboring words.<sup><a href="#r10">10</a></sup> The commentator’s conclusion is that these encoding methods are correlational and can’t, on their own, settle how the brain works.<sup><a href="#r10">10</a></sup></p>
+  <p><strong>The theory is still contested.</strong> Piotr Litwin and Marcin Miłkowski argued in 2020 that predictive processing is not yet the unifying theory it’s advertised as: its models are seldom validated and often read as just-so stories.<sup><a href="#r11">11</a></sup> In a 2022 follow-up, they suggest treating it as a computational framework rather than a theory that unifies cognition.<sup><a href="#r12">12</a></sup></p>
+  <p><strong>Predicting text may not be understanding.</strong> Emily Bender and Alexander Koller argued in a 2020 position paper that a system trained only on linguistic form has no way, in principle, to learn meaning.<sup><a href="#r13">13</a></sup> That claim is debated. Separately, in Clark’s account prediction serves a situated agent’s perception and action;<sup><a href="#r4">4</a></sup> a text-only model has neither a body nor a world to act in.</p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g4t">
+    <h3 id="g4t">The timeline: an idea, a match, a challenge</h3>
+    <p class="sub">How the prediction story developed, and where it met resistance.</p>
+    <ul class="tl">
+      <li class="ev"><span class="yr">1980</span><span><span class="tag">Evidence</span>Words that clash with a sentence trigger the N400 brain wave (Kutas &amp; Hillyard).<sup><a href="#r1">1</a></sup></span></li>
+      <li class="idea"><span class="yr">1999</span><span><span class="tag">Idea</span>Predictive coding proposed for the visual cortex (Rao &amp; Ballard).<sup><a href="#r3">3</a></sup></span></li>
+      <li class="idea"><span class="yr">2013</span><span><span class="tag">Idea</span>The brain as a “prediction machine” (Clark).<sup><a href="#r4">4</a></sup></span></li>
+      <li class="ch"><span class="yr">2020</span><span><span class="tag">Challenge</span>Predictive processing called premature as a unifying theory (Litwin &amp; Miłkowski).<sup><a href="#r11">11</a></sup></span></li>
+      <li class="ev"><span class="yr">2021</span><span><span class="tag">Evidence</span>Better next-word predictors fit brain recordings better (Schrimpf et al.).<sup><a href="#r6">6</a></sup></span></li>
+      <li class="ev"><span class="yr">2022</span><span><span class="tag">Evidence</span>Shared principles and partial convergence (Goldstein et al.; Caucheteux &amp; King).<sup><a href="#r5">5</a></sup><sup><a href="#r7">7</a></sup></span></li>
+      <li class="ev"><span class="yr">2023</span><span><span class="tag">Evidence</span>Hierarchical, long-range predictions, up to about eight words (Caucheteux et al.).<sup><a href="#r8">8</a></sup></span></li>
+      <li class="ch"><span class="yr">2024</span><span><span class="tag">Challenge</span>Model-brain fit may reflect feature discovery, not prediction (Antonello &amp; Huth).<sup><a href="#r9">9</a></sup></span></li>
+      <li class="ch"><span class="yr">2026</span><span><span class="tag">Challenge</span>Pre-word signal reappears in systems that can’t predict (Schönmann et al., via a commentary).<sup><a href="#r10">10</a></sup></span></li>
+    </ul>
+    <div class="legend">
+      <span><i style="background:var(--model)"></i>Idea</span>
+      <span><i style="background:var(--human)"></i>Supporting evidence</span>
+      <span><i style="background:var(--warn)"></i>Challenge</span>
+    </div>
+  </figure>
+</div>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g5t">
+    <h3 id="g5t">How solid is each claim?</h3>
+    <p class="sub">The same literature, sorted by how much agreement it supports.</p>
+    <div class="score">
+      <div class="srow">
+        <div><span class="chip ok"><span aria-hidden="true">✓</span> Well supported</span></div>
+        <div class="claim">Words that clash with their sentence produce a distinct brain response about 400 ms later, and its size tracks how expected the word was.<span class="src">Kutas &amp; Hillyard (1980, 1984)<sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup></span></div>
+      </div>
+      <div class="srow">
+        <div><span class="chip ok"><span aria-hidden="true">✓</span> Well supported</span></div>
+        <div class="claim">Language models that predict the next word better also fit brain recordings better (partially).<span class="src">Schrimpf et al. (2021); Caucheteux &amp; King (2022)<sup><a href="#r6">6</a></sup><sup><a href="#r7">7</a></sup></span></div>
+      </div>
+      <div class="srow">
+        <div><span class="chip dis"><span aria-hidden="true">≠</span> Contested</span></div>
+        <div class="claim">The brain predicts upcoming words before they arrive.<span class="src">Supported by Goldstein et al. (2022); challenged by Schönmann et al. (2026), as reported in a commentary<sup><a href="#r5">5</a></sup><sup><a href="#r10">10</a></sup></span></div>
+      </div>
+      <div class="srow">
+        <div><span class="chip dis"><span aria-hidden="true">≠</span> Contested</span></div>
+        <div class="claim">The model-brain fit is itself evidence that the brain works by prediction.<span class="src">Antonello &amp; Huth (2024) argue it isn’t, while noting the brain may still predict<sup><a href="#r9">9</a></sup></span></div>
+      </div>
+      <div class="srow">
+        <div><span class="chip dis"><span aria-hidden="true">≠</span> Contested</span></div>
+        <div class="claim">Predictive processing unifies perception, action and cognition.<span class="src">Clark (2013) for; Litwin &amp; Miłkowski (2020, 2022) against<sup><a href="#r4">4</a></sup><sup><a href="#r11">11</a></sup><sup><a href="#r12">12</a></sup></span></div>
+      </div>
+      <div class="srow">
+        <div><span class="chip op"><span aria-hidden="true">?</span> Open question</span></div>
+        <div class="claim">Predicting text is enough to learn meaning.<span class="src">Argued against in a position paper by Bender &amp; Koller (2020)<sup><a href="#r13">13</a></sup></span></div>
+      </div>
+    </div>
+    <figcaption>The categories are my reading of the cited sources, not a label any paper uses.</figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>What to take from it</h2>
+  <ul class="take">
+    <li><strong>Shared goal doesn’t mean shared machinery.</strong> Brains and language models both seem to be tuned to anticipate what comes next, and that part is measurable. Whether they do it the same way is the open question.</li>
+    <li><strong>Ask which claim is being made.</strong> “Models predict brain activity” is well supported. “Therefore the brain is a language model” is a much bigger step, and the literature is still arguing about it.</li>
+    <li><strong>Watch the correlational trap.</strong> A strong match between two systems can come from shared structure in the data, not shared computation.<sup><a href="#r9">9</a></sup><sup><a href="#r10">10</a></sup></li>
+  </ul>
+
+  <h2>Limits of the evidence</h2>
+  <div class="limits">
+    These are the places where a careful reader should push back.
+    <ul>
+      <li><strong>The 2026 reanalysis is cited second-hand,</strong> through an <em>eLife</em> commentary by Antonello, not the Schönmann et al. paper itself. Read the original before leaning on it. Antonello also co-authored the 2024 critique above, so the two views are not independent.<sup><a href="#r9">9</a></sup><sup><a href="#r10">10</a></sup></li>
+      <li><strong>Brain-model comparisons rest on a few specific datasets,</strong> such as one podcast or about 26 minutes of stories, so results may not generalize to all language.<sup><a href="#r5">5</a></sup><sup><a href="#r8">8</a></sup></li>
+      <li><strong>The “eight words ahead” figure</strong> comes from analyses that assume predictive coding theory, so it’s evidence within that framework, not a neutral measurement.<sup><a href="#r8">8</a></sup></li>
+      <li><strong>Bender and Koller</strong> is a position paper arguing on theoretical grounds, not an experiment, and other researchers disagree.<sup><a href="#r13">13</a></sup></li>
+      <li><strong>“Prediction” means different things.</strong> In a language model it’s a probability over the next word; in neuroscience it covers many kinds of expectation. The shared word can hide real differences.</li>
+    </ul>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="r1">Kutas, M., &amp; Hillyard, S. A. (1980). Reading senseless sentences: Brain potentials reflect semantic incongruity. <em>Science, 207</em>(4427), 203–205. <a href="https://doi.org/10.1126/science.7350657">doi.org/10.1126/science.7350657</a></li>
+    <li id="r2">Kutas, M., &amp; Hillyard, S. A. (1984). Brain potentials during reading reflect word expectancy and semantic association. <em>Nature, 307</em>, 161–163. <a href="https://doi.org/10.1038/307161a0">doi.org/10.1038/307161a0</a></li>
+    <li id="r3">Rao, R. P. N., &amp; Ballard, D. H. (1999). Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects. <em>Nature Neuroscience, 2</em>(1), 79–87. <a href="https://doi.org/10.1038/4580">doi.org/10.1038/4580</a></li>
+    <li id="r4">Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. <em>Behavioral and Brain Sciences, 36</em>(3), 181–204. <a href="https://doi.org/10.1017/S0140525X12000477">doi.org/10.1017/S0140525X12000477</a></li>
+    <li id="r5">Goldstein, A., Zada, Z., Buchnik, E., et al. (2022). Shared computational principles for language processing in humans and deep language models. <em>Nature Neuroscience, 25</em>(3), 369–380. <a href="https://doi.org/10.1038/s41593-022-01026-4">doi.org/10.1038/s41593-022-01026-4</a></li>
+    <li id="r6">Schrimpf, M., Blank, I. A., Tuckute, G., et al. (2021). The neural architecture of language: Integrative modeling converges on predictive processing. <em>PNAS, 118</em>(45), e2105646118. <a href="https://doi.org/10.1073/pnas.2105646118">doi.org/10.1073/pnas.2105646118</a></li>
+    <li id="r7">Caucheteux, C., &amp; King, J.-R. (2022). Brains and algorithms partially converge in natural language processing. <em>Communications Biology, 5</em>, 134. <a href="https://doi.org/10.1038/s42003-022-03036-1">doi.org/10.1038/s42003-022-03036-1</a></li>
+    <li id="r8">Caucheteux, C., Gramfort, A., &amp; King, J.-R. (2023). Evidence of a predictive coding hierarchy in the human brain listening to speech. <em>Nature Human Behaviour, 7</em>(3), 430–441. <a href="https://doi.org/10.1038/s41562-022-01516-2">doi.org/10.1038/s41562-022-01516-2</a></li>
+    <li id="r9">Antonello, R., &amp; Huth, A. (2024). Predictive coding or just feature discovery? An alternative account of why language models fit brain data. <em>Neurobiology of Language, 5</em>(1), 64–79. <a href="https://doi.org/10.1162/nol_a_00087">doi.org/10.1162/nol_a_00087</a></li>
+    <li id="r10">Antonello, R. J. (2026). Language models: Does the brain really know what word is coming next? <em>eLife, 15</em>, e111163 (commentary on Schönmann et al., 2026). <a href="https://doi.org/10.7554/eLife.111163">doi.org/10.7554/eLife.111163</a></li>
+    <li id="r11">Litwin, P., &amp; Miłkowski, M. (2020). Unification by fiat: Arrested development of predictive processing. <em>Cognitive Science, 44</em>. <a href="https://doi.org/10.1111/cogs.12867">doi.org/10.1111/cogs.12867</a></li>
+    <li id="r12">Miłkowski, M., &amp; Litwin, P. (2022). Testable or bust: Theoretical lessons for predictive processing. <em>Synthese, 200</em>, 462. <a href="https://doi.org/10.1007/s11229-022-03891-9">doi.org/10.1007/s11229-022-03891-9</a></li>
+    <li id="r13">Bender, E. M., &amp; Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of data. <em>Proceedings of ACL 2020</em>, 5185–5198. <a href="https://doi.org/10.18653/v1/2020.acl-main.463">doi.org/10.18653/v1/2020.acl-main.463</a></li>
+  </ol>
+</article>
+
+</body>
+</html>
