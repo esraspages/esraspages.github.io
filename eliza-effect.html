@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ELIZA effect: why we treat chatbots like people</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F5F7;
+  --card: #FFFFFF;
+  --ink: #17212B;
+  --muted: #55626F;
+  --line: #D3DAE1;
+  --human: #1E7F74;
+  --human-soft: #DDF0ED;
+  --model: #4A47C8;
+  --model-soft: #E4E3F8;
+  --warn: #B07A00;
+  --warn-soft: #FBEFD0;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181F;
+    --card: #1A222B;
+    --ink: #E8EDF2;
+    --muted: #9AA7B4;
+    --line: #2E3A46;
+    --human: #5CC7B8;
+    --human-soft: #17302D;
+    --model: #A3A1FF;
+    --model-soft: #25254A;
+    --warn: #F0BE55;
+    --warn-soft: #3A2E10;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 56px 22px 40px; }
+.wide { max-width: 920px; margin: 32px auto; padding: 0 22px; }
+h1 { font-weight: 600; font-size: clamp(2.05rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 18px; }
+.dek { font-style: italic; color: var(--muted); font-size: 1.3rem; line-height: 1.45; margin: 0 0 14px; }
+.byline { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 0 0 40px; }
+h2 { font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; margin: 44px 0 10px; }
+p { margin: 0 0 1.1em; }
+sup { font-family: var(--sans); font-size: 0.7em; }
+sup a, a { color: var(--model); }
+sup a { text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--model); outline-offset: 2px; border-radius: 2px; }
+
+figure.info { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 26px 20px; font-family: var(--sans); }
+figure.info h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+figure.info .sub { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+/* G1 pipeline */
+.pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-items: stretch; }
+.pstep { border: 1.5px solid var(--model); background: var(--model-soft); border-radius: 12px; padding: 13px 14px; font-size: 0.92rem; line-height: 1.4; }
+.pstep b { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+.parr { display: none; }
+.pipe { gap: 26px; position: relative; }
+.pipe .pstep { position: relative; }
+.pipe .pstep:not(:last-child)::after { content: "→"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; }
+.fall { margin-top: 14px; border: 1.5px dashed var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 11px 14px; font-size: 0.92rem; line-height: 1.45; }
+.chat { margin-top: 18px; display: grid; gap: 8px; max-width: 520px; }
+.bub { padding: 9px 14px; border-radius: 14px; font-size: 0.98rem; line-height: 1.4; max-width: 85%; }
+.bub.u { background: var(--human-soft); border: 1px solid var(--human); justify-self: start; }
+.bub.e { background: var(--model-soft); border: 1px solid var(--model); justify-self: end; }
+.bub small { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+
+/* G2 dots */
+.dots { display: flex; flex-wrap: wrap; gap: 7px; max-width: 520px; margin-bottom: 14px; }
+.dot { width: 22px; height: 22px; border-radius: 50%; background: var(--human); }
+.dot.o { background: transparent; border: 2.5px solid var(--muted); }
+.dkey { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.9rem; margin-bottom: 4px; }
+.dkey i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; background: var(--human); }
+.dkey i.o { background: transparent; border: 2px solid var(--muted); }
+.big { font-size: 2.4rem; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.g2top { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+.shapes { display: flex; gap: 22px; align-items: flex-end; padding: 6px 4px 2px; }
+.shapes svg { display: block; }
+
+/* G3 three factors */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pcard { border: 1.5px solid var(--human); background: var(--human-soft); border-radius: 12px; padding: 14px 15px; font-size: 0.93rem; line-height: 1.45; }
+.pcard b { display: block; font-size: 1rem; margin-bottom: 4px; }
+.pcard em { display: block; margin-top: 8px; font-style: normal; font-size: 0.85rem; color: var(--muted); }
+.note { margin-top: 16px; border: 1.5px dashed var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.45; }
+
+/* G4 charts */
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; }
+.sect-label { font-weight: 600; font-size: 0.92rem; margin: 0 0 12px; }
+.bars { display: grid; gap: 9px; position: relative; }
+.bar-row { display: grid; grid-template-columns: 150px 1fr 46px; align-items: center; gap: 10px; font-size: 0.9rem; }
+.track { background: color-mix(in srgb, var(--line) 55%, transparent); border-radius: 6px; height: 26px; position: relative; }
+.fill { height: 100%; border-radius: 6px; background: var(--model); }
+.fill.e { background: var(--warn); }
+.fill.u { background: var(--human); }
+.track .chance { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed var(--ink); opacity: 0.6; }
+.bar-row .val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.axisnote { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0 160px; }
+.stat { margin-bottom: 18px; }
+.stat .big { color: var(--human); }
+.stat p { margin: 4px 0 0; font-size: 0.92rem; line-height: 1.4; }
+.mini { display: grid; gap: 8px; margin-top: 12px; }
+.mini .bar-row { grid-template-columns: 96px 1fr 44px; }
+
+/* G5 story vs record */
+.rec { display: grid; gap: 10px; }
+.rrow { display: grid; grid-template-columns: 1fr 1.5fr 118px; gap: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; align-items: start; font-size: 0.93rem; line-height: 1.45; }
+.rrow .story { font-style: italic; color: var(--muted); }
+.rrow .story::before { content: "The story: "; font-style: normal; font-weight: 600; font-size: 0.78rem; display: block; color: var(--muted); }
+.rrow .rec-text::before { content: "The record: "; font-weight: 600; font-size: 0.78rem; display: block; color: var(--muted); }
+.chip { display: inline-flex; font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.chip.w { background: var(--warn-soft); color: var(--warn); }
+.chip.o { background: var(--model-soft); color: var(--model); }
+.chip.g { background: var(--human-soft); color: var(--human); }
+
+ul.take { padding-left: 1.2em; margin: 0 0 1.1em; }
+ul.take li { margin-bottom: 0.6em; }
+.limits { font-family: var(--sans); font-size: 0.97rem; line-height: 1.55; border-left: 4px solid var(--warn); background: var(--card); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 8px 0 28px; }
+.limits ul { margin: 8px 0 0; padding-left: 1.1em; }
+.limits li { margin-bottom: 6px; }
+ol.refs { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--muted); padding-left: 1.3em; }
+ol.refs li { margin-bottom: 8px; }
+ol.refs a { word-break: break-word; }
+
+@media (max-width: 720px) {
+  body { font-size: 1.0625rem; }
+  figure.info { padding: 20px 16px 16px; }
+  .pipe { grid-template-columns: 1fr; gap: 22px; }
+  .pipe .pstep:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -20px; transform: translateX(-50%); }
+  .three { grid-template-columns: 1fr; }
+  .two { grid-template-columns: 1fr; gap: 26px; }
+  .bar-row { grid-template-columns: 104px 1fr 40px; gap: 8px; }
+  .axisnote { margin-left: 112px; }
+  .rrow { grid-template-columns: 1fr; gap: 8px; }
+  .bub { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <h1>The ELIZA effect: why we treat chatbots like people</h1>
+  <p class="dek">A 1960s script that mostly rephrased your own sentences had people confiding in it. The reason has less to do with the program than with us.</p>
+  <p class="byline">By Esra Arslan</p>
+
+  <h2>A script that echoes you</h2>
+  <p>In 1966, MIT computer scientist Joseph Weizenbaum published a paper describing ELIZA. The program scanned what you typed for keywords, matched the sentence against a template, and built a reply from its own pieces, swapping pronouns along the way. If it found no keyword, it fell back on a content-free remark or an earlier response.<sup><a href="#r1">1</a></sup></p>
+  <p>The scripts he described were Rogerian: ELIZA answered the way a certain kind of psychotherapist would. He chose this on purpose. In a therapy interview, the interviewer can seem to know little about the world without it looking odd, so the program’s limits were less noticeable.<sup><a href="#r1">1</a></sup> He also argued that much of the sense of being understood is supplied by the human speaker, who assumes the partner has purpose, background knowledge and insight.<sup><a href="#r1">1</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g1t">
+    <h3 id="g1t">How ELIZA produced a reply</h3>
+    <p class="sub">A simplified pipeline, from Weizenbaum’s 1966 description.</p>
+    <div class="pipe">
+      <div class="pstep"><b>1. Read</b>You type a sentence.</div>
+      <div class="pstep"><b>2. Scan</b>Look for keywords. Each has a rank that decides which wins.</div>
+      <div class="pstep"><b>3. Match</b>Split the sentence into parts using a template tied to that keyword.</div>
+      <div class="pstep"><b>4. Rebuild</b>Assemble a reply from those parts, swapping pronouns and adding a stock phrase.</div>
+    </div>
+    <div class="fall"><strong>No keyword found?</strong> The program falls back on a content-free remark or an earlier response.</div>
+    <div class="chat" role="img" aria-label="Example exchange: the user says it seems that you hate me, and the program replies with a question asking what makes the user think the program hates them">
+      <div class="bub u"><small>You</small>It seems that you hate me.</div>
+      <div class="bub e"><small>ELIZA (illustrative reply)</small>What makes you think I hate you?</div>
+    </div>
+    <figcaption>Pipeline paraphrased from Weizenbaum (1966).<sup><a href="#r1">1</a></sup> The example sentence is the one Weizenbaum used in his paper; the reply is written in the style he described, not copied from a transcript.</figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>The secretary and the closed door</h2>
+  <p>The best-known ELIZA story is about reactions. Students and colleagues chatted with the program and some confided personal problems, even after Weizenbaum explained that it understood nothing.<sup><a href="#r3">3</a></sup> What troubled him most, as the story goes, was that his own secretary, who had watched him build it, asked him to leave the room so she could talk to it privately.<sup><a href="#r2">2</a></sup><sup><a href="#r3">3</a></sup></p>
+  <p>It is worth knowing where that story comes from. Both accounts I read present it as Weizenbaum’s own recollection, with no independent documentation.<sup><a href="#r2">2</a></sup><sup><a href="#r3">3</a></sup> He took the lesson seriously: brief exposure to a simple program could, he said, induce powerful delusional thinking in quite normal people, and in his 1976 book <em>Computer Power and Human Reason</em> he argued that some tasks should not be given to computers even if they could do them.<sup><a href="#r2">2</a></sup></p>
+
+  <h2>It started before computers</h2>
+  <p>People project minds onto much simpler things. In 1944, Fritz Heider and Marianne Simmel showed undergraduates at Smith College a short animated film of a large triangle, a small triangle and a circle moving around a box with a door. Asked only to write down what happened, 33 of 34 described the shapes as animate, mostly as persons, and 19 wrote a connected story.<sup><a href="#r4">4</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g2t">
+    <h3 id="g2t">Three shapes, and almost everyone saw people</h3>
+    <p class="sub">Heider &amp; Simmel (1944), the group that got no hint about what to see.</p>
+    <div class="g2top">
+      <div>
+        <div class="dots" role="img" aria-label="34 circles, 33 filled to show participants who described the shapes as animate beings and one outlined to show the participant who described them in purely geometric terms">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot o"></span>
+        </div>
+        <div class="dkey">
+          <span><i></i>33 described animate beings</span>
+          <span><i class="o"></i>1 stayed geometric</span>
+        </div>
+      </div>
+      <div>
+        <div class="shapes" aria-hidden="true">
+          <svg width="70" height="64" viewBox="0 0 70 64"><polygon points="35,6 66,58 4,58" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--model)"/></svg>
+          <svg width="40" height="38" viewBox="0 0 40 38"><polygon points="20,4 37,34 3,34" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--warn)"/></svg>
+          <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--human)"/></svg>
+        </div>
+      </div>
+    </div>
+    <figcaption>Experiment I: 34 subjects asked only to write what happened. Later groups were told to read the movements as actions of persons, so their results are not shown here. The sample was undergraduate women at one college.<sup><a href="#r4">4</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>Why we do it</h2>
+  <p>Nicholas Epley, Adam Waytz and John Cacioppo proposed a three-factor theory of anthropomorphism in 2007.<sup><a href="#r5">5</a></sup> As summarized in a 2010 follow-up, it names three determinants: how readily knowledge about humans or the self comes to mind when we think about a nonhuman agent, a need for social connection, and a need to understand and predict the world, which uncertainty or lack of control strengthens.<sup><a href="#r6">6</a></sup></p>
+  <p>A separate research line looks at social responses to technology. Clifford Nass and Youngme Moon argued that people respond socially to computers mindlessly: they apply simple social scripts when a technology gives enough cues. They distinguished this from anthropomorphism, which is a thoughtful, sincere belief that the object has human characteristics.<sup><a href="#r7">7</a></sup><sup><a href="#r8">8</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g3t">
+    <h3 id="g3t">Three ingredients for seeing a mind</h3>
+    <p class="sub">The three-factor theory of anthropomorphism, applied to a chatbot.</p>
+    <div class="three">
+      <div class="pcard"><b>Familiar human knowledge comes to mind</b>The more readily we reach for what we know about people, the more we use it on a nonhuman agent.<em>A chatbot that writes in the first person and in full sentences invites this.</em></div>
+      <div class="pcard"><b>A need for connection</b>Lacking social contact can push people toward humanlike agents for support.<em>Something that answers whenever we type is always available.</em></div>
+      <div class="pcard"><b>A need to make sense of it</b>Uncertainty and lack of control increase anthropomorphizing, because human concepts make an unpredictable agent easier to understand.<em>A system we can’t see inside is easier to explain as “it wants” or “it thinks.”</em></div>
+    </div>
+    <div class="note"><strong>What’s the source and what’s mine:</strong> the three factors are from the cited theory. The italic chatbot examples are my own illustrations of how each factor might apply, not findings.</div>
+    <figcaption>Epley, Waytz &amp; Cacioppo (2007), as summarized in Waytz, Epley &amp; Cacioppo (2010).<sup><a href="#r5">5</a></sup><sup><a href="#r6">6</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>From ELIZA to today’s chatbots</h2>
+  <p>In a 2024 survey of 300 US adults, about two-thirds said ChatGPT might have some form of conscious experience. The more people used it, the more likely they were to say so.<sup><a href="#r9">9</a></sup></p>
+  <p>Fluency matters, but the ELIZA effect is not automatic. In a 2025 preprint, Cameron Jones and Benjamin Bergen ran five-minute Turing tests in which a judge chats with a human and an AI at once and picks which is human. GPT-4.5 with a persona prompt was judged the human 73% of the time. ELIZA was picked 23% of the time, below chance.<sup><a href="#r10">10</a></sup> Side by side with a real person, 1960s keyword tricks mostly don’t hold up.</p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g4t">
+    <h3 id="g4t">Fooling people has gotten easier, and ELIZA mostly can’t</h3>
+    <p class="sub">Left: how often each program was judged to be the human in a three-party Turing test. Right: a survey about chatbot consciousness.</p>
+    <div class="two">
+      <div>
+        <p class="sect-label">Judged human, % of games</p>
+        <div class="bars" role="img" aria-label="Percent of games each witness was judged human: GPT-4.5 with persona 73, LLaMa-3.1 with persona 56, LLaMa-3.1 without persona 38, GPT-4.5 without persona 36, ELIZA 23, GPT-4o without persona 21. The chance level is 50.">
+          <div class="bar-row"><span>GPT-4.5 + persona</span><div class="track"><div class="fill" style="width:73%"></div><div class="chance"></div></div><span class="val">73</span></div>
+          <div class="bar-row"><span>LLaMa-3.1 + persona</span><div class="track"><div class="fill" style="width:56%"></div><div class="chance"></div></div><span class="val">56</span></div>
+          <div class="bar-row"><span>LLaMa-3.1, no persona</span><div class="track"><div class="fill" style="width:38%"></div><div class="chance"></div></div><span class="val">38</span></div>
+          <div class="bar-row"><span>GPT-4.5, no persona</span><div class="track"><div class="fill" style="width:36%"></div><div class="chance"></div></div><span class="val">36</span></div>
+          <div class="bar-row"><span>ELIZA (1960s)</span><div class="track"><div class="fill e" style="width:23%"></div><div class="chance"></div></div><span class="val">23</span></div>
+          <div class="bar-row"><span>GPT-4o, no persona</span><div class="track"><div class="fill" style="width:21%"></div><div class="chance"></div></div><span class="val">21</span></div>
+        </div>
+        <p class="axisnote">Dashed line: 50%, where judges would be guessing.</p>
+      </div>
+      <div>
+        <p class="sect-label">Could ChatGPT have conscious experience?</p>
+        <div class="stat">
+          <div class="big">67%</div>
+          <p>of 300 US adults gave it some chance of having conscious experience.</p>
+        </div>
+        <p class="sect-label">Average rating, 1–100 scale</p>
+        <div class="mini" role="img" aria-label="Average consciousness rating: people who had used ChatGPT 29.6, people who had never used it 19.4">
+          <div class="bar-row"><span>Used it</span><div class="track"><div class="fill u" style="width:29.6%"></div></div><span class="val">29.6</span></div>
+          <div class="bar-row"><span>Never used it</span><div class="track"><div class="fill u" style="width:19.4%"></div></div><span class="val">19.4</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Left: Jones &amp; Bergen (2025), a preprint, five-minute games, results depend on the prompt used.<sup><a href="#r10">10</a></sup> Right: Colombatto &amp; Fleming (2024), US sample, one question, collected in July 2023.<sup><a href="#r9">9</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>What the ELIZA story gets wrong</h2>
+  <p>The retelling has drifted a little from the record. A 2024 preprint by Jeff Shrager argues that ELIZA was never meant as a chatbot at all. On his reading, Weizenbaum built it to study communication and misinterpretation, and the chatbot image came later, partly through a Lisp version that spread over the early internet and a BASIC version printed in a hobbyist magazine in 1977.<sup><a href="#r11">11</a></sup> That argument is one researcher’s reinterpretation, but it shows how an origin story can settle in before anyone checks it.</p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="g5t">
+    <h3 id="g5t">The popular story versus the record</h3>
+    <p class="sub">What gets repeated, and what the sources I read actually support.</p>
+    <div class="rec">
+      <div class="rrow">
+        <div class="story">ELIZA was built as a chatbot to fool people.</div>
+        <div class="rec-text">A 2024 preprint argues it was built to study communication and misinterpretation, and that the chatbot framing came later.<sup><a href="#r11">11</a></sup></div>
+        <div><span class="chip o">Argued, preprint</span></div>
+      </div>
+      <div class="rrow">
+        <div class="story">Everyone who tried it was fooled.</div>
+        <div class="rec-text">Weizenbaum reported people confiding in it,<sup><a href="#r3">3</a></sup> yet in a 2025 head-to-head test it was picked as the human only 23% of the time.<sup><a href="#r10">10</a></sup></div>
+        <div><span class="chip w">Mixed</span></div>
+      </div>
+      <div class="rrow">
+        <div class="story">His secretary asked him to leave the room.</div>
+        <div class="rec-text">The accounts I read attribute this to Weizenbaum’s own later recollection. I found no independent documentation.<sup><a href="#r2">2</a></sup><sup><a href="#r3">3</a></sup></div>
+        <div><span class="chip w">Single source</span></div>
+      </div>
+      <div class="rrow">
+        <div class="story">The ELIZA effect means people believe the machine is human.</div>
+        <div class="rec-text">Researchers separate mindless responses to social cues from a sincere belief that the machine has human traits.<sup><a href="#r7">7</a></sup><sup><a href="#r8">8</a></sup></div>
+        <div><span class="chip g">Nuance</span></div>
+      </div>
+    </div>
+    <figcaption>Summary and wording are mine, drawn from the cited sources.</figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>What to take from it</h2>
+  <ul class="take">
+    <li><strong>Seeing a mind in language is a human default, not a bug in one person.</strong> It showed up with moving triangles in 1944 and with a keyword script in 1966.</li>
+    <li><strong>Fluent text raises the stakes.</strong> The more humanlike the output, the more readily people attribute inner states, and surveys suggest regular users do so more.<sup><a href="#r9">9</a></sup></li>
+    <li><strong>For anyone building AI products, the cues are a design choice.</strong> This is my inference, not a finding: names, first-person voice and avatars all supply social cues, and the research suggests cues are what trigger the response.<sup><a href="#r7">7</a></sup><sup><a href="#r8">8</a></sup></li>
+  </ul>
+
+  <h2>Limits of the evidence</h2>
+  <div class="limits">
+    These are the places where a careful reader should push back.
+    <ul>
+      <li><strong>The ELIZA user stories rest on Weizenbaum’s own accounts,</strong> as relayed by journalists. I did not read his 1976 book directly, and the secretary anecdote has no independent documentation in what I found.<sup><a href="#r2">2</a></sup><sup><a href="#r3">3</a></sup></li>
+      <li><strong>I couldn’t establish who coined the term “ELIZA effect.”</strong> The sources I read describe the idea without agreeing on its origin.<sup><a href="#r2">2</a></sup><sup><a href="#r3">3</a></sup></li>
+      <li><strong>Heider and Simmel is a small, old sample</strong> of undergraduate women at one college, and only one group saw the film with no hint about what to expect.<sup><a href="#r4">4</a></sup></li>
+      <li><strong>The Epley et al. factors and the Nass and Moon argument are described second-hand,</strong> through a 2010 summary and a 2021 review. The review also notes limits, such as findings that people sometimes treat a machine’s social cues as odd, and that anthropomorphic characters did not always amplify the effects.<sup><a href="#r6">6</a></sup><sup><a href="#r8">8</a></sup></li>
+      <li><strong>The consciousness survey</strong> used one question, a US sample and one point in time. The authors note the scale may have been read as a probability, and that it is unclear whether heavy use raises attributions or the reverse.<sup><a href="#r9">9</a></sup></li>
+      <li><strong>The Turing-test study and the ELIZA reinterpretation are both preprints</strong> as I retrieved them, so neither had completed peer review. The Turing-test results depend heavily on the prompt given to the AI.<sup><a href="#r10">10</a></sup><sup><a href="#r11">11</a></sup></li>
+    </ul>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="r1">Weizenbaum, J. (1966). ELIZA: A computer program for the study of natural language communication between man and machine. <em>Communications of the ACM, 9</em>(1), 36–45. <a href="https://courses.cs.umbc.edu/331/papers/eliza.html">copy hosted at UMBC</a></li>
+    <li id="r2">Uenuma, F. (2026, January 15). Why the computer scientist behind the world’s first chatbot dedicated his life to publicizing the threat posed by AI. <em>Smithsonian Magazine</em>. <a href="https://www.smithsonianmag.com/history/why-the-computer-scientist-behind-the-worlds-first-chatbot-dedicated-his-life-to-publicizing-the-threat-posed-by-ai-180987971/">smithsonianmag.com</a></li>
+    <li id="r3">Schwartz, O. (2019, November 18). Why people demanded privacy to confide in the world’s first chatbot. <em>IEEE Spectrum</em>. <a href="https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot">spectrum.ieee.org</a></li>
+    <li id="r4">Heider, F., &amp; Simmel, M. (1944). An experimental study of apparent behavior. <em>The American Journal of Psychology, 57</em>(2), 243–259. <a href="https://www.cs.uky.edu/~sgware/reading/papers/heider1944experimental.pdf">PDF copy</a></li>
+    <li id="r5">Epley, N., Waytz, A., &amp; Cacioppo, J. T. (2007). On seeing human: A three-factor theory of anthropomorphism. <em>Psychological Review, 114</em>(4), 864–886. <a href="https://pubmed.ncbi.nlm.nih.gov/17907867/">PubMed record</a></li>
+    <li id="r6">Waytz, A., Epley, N., &amp; Cacioppo, J. T. (2010). Social cognition unbound: Insights into anthropomorphism and dehumanization. <em>Current Directions in Psychological Science, 19</em>(1), 58–62. <a href="https://doi.org/10.1177/0963721409359302">doi.org/10.1177/0963721409359302</a></li>
+    <li id="r7">Nass, C., &amp; Moon, Y. (2000). Machines and mindlessness: Social responses to computers. <em>Journal of Social Issues, 56</em>(1), 81–103. <a href="https://doi.org/10.1111/0022-4537.00153">doi.org/10.1111/0022-4537.00153</a></li>
+    <li id="r8">Lombard, M., &amp; Xu, K. (2021). Social responses to media technologies in the 21st century: The Media Are Social Actors paradigm. <em>Human-Machine Communication, 2</em>, 29–55. <a href="https://core.ac.uk/download/401880765.pdf">core.ac.uk</a> (used for its discussion of Nass &amp; Moon)</li>
+    <li id="r9">Colombatto, C., &amp; Fleming, S. M. (2024). Folk psychological attributions of consciousness to large language models. <em>Neuroscience of Consciousness</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11008499">PMC11008499</a></li>
+    <li id="r10">Jones, C. R., &amp; Bergen, B. K. (2025). Large language models pass the Turing test. arXiv:2503.23674 (preprint). <a href="https://arxiv.org/abs/2503.23674">arxiv.org/abs/2503.23674</a></li>
+    <li id="r11">Shrager, J. (2024). ELIZA reinterpreted: The world’s first chatbot was not intended as a chatbot at all. arXiv:2406.17650 (preprint). <a href="https://arxiv.org/abs/2406.17650">arxiv.org/abs/2406.17650</a></li>
+  </ol>
+</article>
+
+</body>
+</html>
