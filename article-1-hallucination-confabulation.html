@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI makes things up, and why your brain does too</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F5F7;
+  --card: #FFFFFF;
+  --ink: #17212B;
+  --muted: #55626F;
+  --line: #D3DAE1;
+  --human: #1E7F74;
+  --human-soft: #DDF0ED;
+  --model: #4A47C8;
+  --model-soft: #E4E3F8;
+  --invented: #B07A00;
+  --invented-soft: #FBEFD0;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181F;
+    --card: #1A222B;
+    --ink: #E8EDF2;
+    --muted: #9AA7B4;
+    --line: #2E3A46;
+    --human: #5CC7B8;
+    --human-soft: #17302D;
+    --model: #A3A1FF;
+    --model-soft: #25254A;
+    --invented: #F0BE55;
+    --invented-soft: #3A2E10;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 56px 22px 40px; }
+.wide { max-width: 920px; margin: 32px auto; padding: 0 22px; }
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+}
+.dek { font-style: italic; color: var(--muted); font-size: 1.3rem; line-height: 1.45; margin: 0 0 14px; }
+.byline { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 0 0 40px; }
+h2 { font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; margin: 44px 0 10px; }
+p { margin: 0 0 1.1em; }
+sup { font-family: var(--sans); font-size: 0.7em; }
+sup a { color: var(--model); text-decoration: none; }
+a { color: var(--model); }
+a:focus-visible { outline: 3px solid var(--model); outline-offset: 2px; border-radius: 2px; }
+
+/* Infographic shell */
+figure.info {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 26px 20px;
+  font-family: var(--sans);
+}
+figure.info h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+figure.info .sub { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+/* Infographic 1: split brain flow */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.lane { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.step {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  border: 1.5px solid;
+}
+.step b { display: block; font-weight: 600; font-size: 0.78rem; color: var(--muted); margin-bottom: 2px; }
+.lane.l .step { border-color: var(--human); background: var(--human-soft); }
+.lane.r .step { border-color: var(--model); background: var(--model-soft); }
+.arrow { text-align: center; line-height: 1; padding: 5px 0; font-size: 1.1rem; color: var(--muted); }
+.lane-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+.lane.l .lane-title { color: var(--human); }
+.lane.r .lane-title { color: var(--model); }
+.invent {
+  margin-top: 22px;
+  border: 2px dashed var(--invented);
+  background: var(--invented-soft);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.invent strong { color: var(--invented); }
+
+/* Bar charts */
+.bars { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: 96px 1fr 56px; align-items: center; gap: 12px; font-size: 0.93rem; }
+.bar-row .lab { color: var(--ink); }
+.track { background: color-mix(in srgb, var(--line) 55%, transparent); border-radius: 6px; height: 26px; overflow: hidden; }
+.fill { height: 100%; border-radius: 6px; background: var(--human); }
+.fill.hot { background: var(--invented); }
+.fill.m { background: var(--model); }
+.bar-row .val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 34px; }
+.sect-label { font-weight: 600; font-size: 0.92rem; margin: 0 0 12px; }
+
+/* Stacked bars */
+.stack-block { margin-bottom: 18px; }
+.stack-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+.stack { display: flex; height: 44px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.seg { display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 600; color: #fff; min-width: 0; overflow: hidden; white-space: nowrap; }
+.seg.ok { background: #2F6F4F; }
+.seg.err { background: #A33A3A; }
+.seg.abs { background: #5E6B78; }
+@media (prefers-color-scheme: dark) {
+  .seg.ok { background: #3C8F66; }
+  .seg.err { background: #C25A5A; }
+  .seg.abs { background: #6E7C89; }
+}
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Compare table */
+.cmp { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 0; font-size: 0.93rem; line-height: 1.45; }
+.cmp > div { padding: 12px 14px; border-top: 1px solid var(--line); }
+.cmp .head { border-top: 0; font-weight: 600; padding-bottom: 10px; }
+.cmp .head.h { color: var(--human); }
+.cmp .head.m { color: var(--model); }
+.cmp .rl { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.cmp .both { grid-column: 2 / 4; background: var(--invented-soft); border-radius: 8px; border-top: 0; margin: 6px 0; }
+
+/* Lists + references */
+ul.take { padding-left: 1.2em; margin: 0 0 1.1em; }
+ul.take li { margin-bottom: 0.6em; }
+.limits {
+  font-family: var(--sans);
+  font-size: 0.97rem;
+  line-height: 1.55;
+  border-left: 4px solid var(--invented);
+  background: var(--card);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  margin: 8px 0 28px;
+}
+.limits ul { margin: 8px 0 0; padding-left: 1.1em; }
+.limits li { margin-bottom: 6px; }
+ol.refs { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--muted); padding-left: 1.3em; }
+ol.refs li { margin-bottom: 8px; }
+ol.refs a { word-break: break-word; }
+
+@media (max-width: 640px) {
+  body { font-size: 1.0625rem; }
+  figure.info { padding: 20px 16px 16px; }
+  .flow { grid-template-columns: 1fr; gap: 18px; }
+  .two { grid-template-columns: 1fr; gap: 24px; }
+  .bar-row { grid-template-columns: 78px 1fr 48px; gap: 8px; }
+  .cmp { grid-template-columns: 1fr; }
+  .cmp .both { grid-column: 1; }
+  .cmp .rl { padding-bottom: 0; border-top: 1px solid var(--line); }
+  .cmp > div:not(.rl):not(.head):not(.both) { border-top: 0; padding-top: 4px; }
+  .cmp .head { display: none; }
+  .cmp .h-cell::before { content: "Human: "; font-weight: 600; color: var(--human); }
+  .cmp .m-cell::before { content: "Model: "; font-weight: 600; color: var(--model); }
+}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <h1>Why AI makes things up, and why your brain does too</h1>
+  <p class="dek">A split-brain patient, a film of a car crash, and a chatbot all do the same awkward thing: they answer confidently when they don’t actually know.</p>
+  <p class="byline">By Esra Arslan</p>
+
+  <h2>The chicken claw and the shovel</h2>
+  <p>In a famous split-brain experiment, researchers flashed a chicken claw to one side of a patient’s visual field and a snow scene to the other. His speaking left hemisphere saw only the claw. His right hemisphere saw only the snow. Both halves then picked a matching card: a chicken with the right hand, a shovel with the left.</p>
+  <p>Asked why, he didn’t say “I don’t know.” He said the claw goes with the chicken, and you need a shovel to clean out the chicken shed.<sup><a href="#r1">1</a></sup> The half of his brain that talks had never seen the snow, so it built a reason out of what it did have.<sup><a href="#r7">7</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="i1t">
+    <h3 id="i1t">The explanation that was invented on the spot</h3>
+    <p class="sub">Two hemispheres, two different inputs, one speaker.</p>
+    <div class="flow">
+      <div class="lane l">
+        <div class="lane-title">The side that can talk</div>
+        <div class="step"><b>Sees (right visual field)</b>A chicken claw</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="step"><b>Left hemisphere</b>Controls speech</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="step"><b>Right hand points to</b>A chicken</div>
+      </div>
+      <div class="lane r">
+        <div class="lane-title">The side that can’t</div>
+        <div class="step"><b>Sees (left visual field)</b>A snow scene</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="step"><b>Right hemisphere</b>Cannot report in words</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="step"><b>Left hand points to</b>A shovel</div>
+      </div>
+    </div>
+    <div class="invent"><strong>Asked to explain the shovel:</strong> the speaking hemisphere never saw the snow, so it linked the shovel to the chicken it did see: it’s for cleaning the chicken shed. The answer was fluent, plausible, and wrong. The patient had no sense of guessing.</div>
+    <figcaption>Based on Gazzaniga’s account of the experiment<sup><a href="#r1">1</a></sup> and the review by Marinsek et al. (2014).<sup><a href="#r7">7</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>It isn’t only split brains</h2>
+  <p>In 1977, Richard Nisbett and Timothy Wilson reviewed studies in which people explained their own choices and judgments. Their argument: we often have no direct access to the processes behind those choices. Instead, our explanations can come from plausible causal theories about why people usually act the way we did. Those theories are sometimes right, but not because we looked inside.<sup><a href="#r2">2</a></sup></p>
+  <p>Memory works in a similar way. In a 1974 experiment, Elizabeth Loftus and John Palmer showed people films of car accidents and asked how fast the cars were going. The verb in the question changed the answer. A week later, people who had heard “smashed” were more likely to say they’d seen broken glass. There was none in the film.<sup><a href="#r3">3</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="i2t">
+    <h3 id="i2t">One word changed what people remembered</h3>
+    <p class="sub">Students watched the same car-crash films and answered one question with a different verb.</p>
+    <div class="two">
+      <div>
+        <p class="sect-label">“About how fast were the cars going when they ___ each other?” (mean mph)</p>
+        <div class="bars" role="img" aria-label="Mean speed estimates by verb: smashed 40.8, collided 39.3, bumped 38.1, hit 34.0, contacted 31.8 miles per hour">
+          <div class="bar-row"><span class="lab">smashed</span><div class="track"><div class="fill hot" style="width:90.7%"></div></div><span class="val">40.8</span></div>
+          <div class="bar-row"><span class="lab">collided</span><div class="track"><div class="fill" style="width:87.3%"></div></div><span class="val">39.3</span></div>
+          <div class="bar-row"><span class="lab">bumped</span><div class="track"><div class="fill" style="width:84.7%"></div></div><span class="val">38.1</span></div>
+          <div class="bar-row"><span class="lab">hit</span><div class="track"><div class="fill" style="width:75.6%"></div></div><span class="val">34.0</span></div>
+          <div class="bar-row"><span class="lab">contacted</span><div class="track"><div class="fill" style="width:70.7%"></div></div><span class="val">31.8</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="sect-label">One week later: “Did you see any broken glass?” (said yes)</p>
+        <div class="bars" role="img" aria-label="Share who said they saw broken glass, which was not in the film: smashed 32 percent, hit 14 percent, control 12 percent">
+          <div class="bar-row"><span class="lab">“smashed”</span><div class="track"><div class="fill hot" style="width:80%"></div></div><span class="val">32%</span></div>
+          <div class="bar-row"><span class="lab">“hit”</span><div class="track"><div class="fill" style="width:35%"></div></div><span class="val">14%</span></div>
+          <div class="bar-row"><span class="lab">control</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="val">12%</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Loftus &amp; Palmer (1974), Experiments 1 and 2. Broken glass counts are 16, 7 and 6 “yes” answers out of 50 per condition. There was no broken glass in the film.<sup><a href="#r3">3</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>The machine version</h2>
+  <p>In language-model research, a hallucination is generated text that is nonsensical or unfaithful to its source.<sup><a href="#r4">4</a></sup> The interesting question is why a model produces one with such a straight face.</p>
+  <p>A 2025 paper from OpenAI and Georgia Tech researchers gives two reasons. First, during pretraining a model sees only examples of fluent language, and some facts, like an obscure person’s birthday, can’t be predicted from patterns at all. Second, most benchmarks grade on accuracy alone, so a lucky guess scores better than “I don’t know.” Models get optimized to be good test-takers.<sup><a href="#r5">5</a></sup></p>
+  <p>The authors illustrate this with one benchmark, SimpleQA. A newer model abstained on about half the questions and made far fewer errors. An older model almost never abstained, scored slightly higher on accuracy, and was wrong three times as often as the newer one.<sup><a href="#r5">5</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="i3t">
+    <h3 id="i3t">When the scoreboard rewards guessing</h3>
+    <p class="sub">The same benchmark, two models, three possible outcomes for each question.</p>
+    <div class="stack-block">
+      <div class="stack-name">gpt-5-thinking-mini</div>
+      <div class="stack" role="img" aria-label="gpt-5-thinking-mini: 22 percent correct, 26 percent wrong, 52 percent abstained">
+        <div class="seg ok" style="width:22%">22%</div>
+        <div class="seg err" style="width:26%">26%</div>
+        <div class="seg abs" style="width:52%">52%</div>
+      </div>
+    </div>
+    <div class="stack-block">
+      <div class="stack-name">OpenAI o4-mini (older)</div>
+      <div class="stack" role="img" aria-label="o4-mini: 24 percent correct, 75 percent wrong, 1 percent abstained">
+        <div class="seg ok" style="width:24%">24%</div>
+        <div class="seg err" style="width:75%">75%</div>
+        <div class="seg abs" style="width:1%"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#2F6F4F"></i>Right answer</span>
+      <span><i style="background:#A33A3A"></i>Confidently wrong</span>
+      <span><i style="background:#5E6B78"></i>Said “I don’t know” (1% for o4-mini)</span>
+    </div>
+    <figcaption>SimpleQA figures as reported in OpenAI’s write-up of Kalai et al. (2025), drawn from the GPT-5 system card. Vendor-reported, single benchmark.<sup><a href="#r5">5</a></sup></figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>Is “hallucination” even the right word?</h2>
+  <p>Andrew Smith and colleagues argue it isn’t. A hallucination is a perception without a source. What chatbots do looks more like confabulation, the psychiatric term for generating narrative details that are wrong but not recognized as wrong.<sup><a href="#r6">6</a></sup> That’s the same family of behavior as the shovel story.</p>
+  <p>A good analogy is not an identity, though. The table below keeps the two apart.</p>
+</article>
+
+<div class="wide">
+  <figure class="info" aria-labelledby="i4t">
+    <h3 id="i4t">Same symptom, different machinery</h3>
+    <p class="sub">What the human and model cases share, and where the explanations differ.</p>
+    <div class="cmp">
+      <div class="head"></div><div class="head h">Human confabulation</div><div class="head m">Model hallucination</div>
+      <div class="both"><strong>In common:</strong> a fluent, plausible, confident answer where the honest answer would be “I don’t know.”</div>
+      <div class="rl">Trigger</div>
+      <div class="h-cell">The speaking system lacks the information (the snow scene), or memory is reshaped by a later question.<sup><a href="#r1">1</a></sup><sup><a href="#r3">3</a></sup></div>
+      <div class="m-cell">A question whose answer can’t be predicted from patterns in the training text, such as an arbitrary fact.<sup><a href="#r5">5</a></sup></div>
+      <div class="rl">Where the story comes from</div>
+      <div class="h-cell">Prior theories about why people act as they do, plus whatever context is available.<sup><a href="#r2">2</a></sup></div>
+      <div class="m-cell">Statistical patterns learned from text, with no true/false labels on individual statements.<sup><a href="#r5">5</a></sup></div>
+      <div class="rl">What keeps it going</div>
+      <div class="h-cell">An explainer that fills gaps rather than reporting that it has none.<sup><a href="#r1">1</a></sup></div>
+      <div class="m-cell">Benchmarks that score a guess above an honest abstention.<sup><a href="#r5">5</a></sup></div>
+      <div class="rl">Best-fitting name</div>
+      <div class="h-cell">Confabulation.</div>
+      <div class="m-cell">Called “hallucination” in the literature; “confabulation” proposed as more accurate.<sup><a href="#r4">4</a></sup><sup><a href="#r6">6</a></sup></div>
+    </div>
+    <figcaption>This comparison is a synthesis of the cited sources. The sources describe each side; none of them claims the two share a mechanism.</figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <h2>What to take from it</h2>
+  <ul class="take">
+    <li><strong>Fluency is a style, not evidence.</strong> People and models both produce smooth explanations when they’re missing information, and neither feels the gap.</li>
+    <li><strong>Make “I don’t know” an acceptable answer.</strong> The OpenAI paper’s proposed fix is to stop grading models in a way that punishes uncertainty more than confident errors.<sup><a href="#r5">5</a></sup></li>
+    <li><strong>Treat explanations of behavior as hypotheses.</strong> That goes for a chatbot’s answer and for your own account of why you made a choice.<sup><a href="#r2">2</a></sup></li>
+  </ul>
+
+  <h2>Limits of the evidence</h2>
+  <div class="limits">
+    These are the places where a careful reader should push back.
+    <ul>
+      <li><strong>Split-brain studies</strong> involve patients who had surgery for severe epilepsy,<sup><a href="#r7">7</a></sup> and “the left brain makes up stories” is shorthand, not anatomy. The popular left-brain/right-brain picture is widely considered an oversimplification.<sup><a href="#r9">9</a></sup></li>
+      <li><strong>Nisbett and Wilson’s claim was contested.</strong> Ericsson and Simon (1980) argued that verbal reports can be valid data under the right conditions.<sup><a href="#r8">8</a></sup></li>
+      <li><strong>Loftus and Palmer</strong> noted two possible readings of their result: the verb may bias what people say, or it may change what they remember. Their second experiment was designed to test between them.<sup><a href="#r3">3</a></sup></li>
+      <li><strong>The 2025 hallucination paper</strong> is led by authors at OpenAI, and the numbers above are one benchmark reported by the vendor. The theory is a statistical argument, not a finding about how any model works internally.<sup><a href="#r5">5</a></sup></li>
+      <li><strong>The parallel is explanatory, not mechanistic.</strong> Calling model errors “confabulation” borrows a clinical metaphor, and its authors present it as a better choice of words, not proof of shared mechanisms.<sup><a href="#r6">6</a></sup></li>
+    </ul>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="r1">Gazzaniga, M. S. (2012). The storyteller in your head. <em>Discover</em>. <a href="https://www.discovermagazine.com/mind/the-storyteller-in-your-head">discovermagazine.com</a></li>
+    <li id="r2">Nisbett, R. E., &amp; Wilson, T. D. (1977). Telling more than we can know: Verbal reports on mental processes. <em>Psychological Review, 84</em>(3), 231–259. <a href="https://hdl.handle.net/2027.42/92167">hdl.handle.net/2027.42/92167</a></li>
+    <li id="r3">Loftus, E. F., &amp; Palmer, J. C. (1974). Reconstruction of automobile destruction: An example of the interaction between language and memory. <em>Journal of Verbal Learning and Verbal Behavior, 13</em>, 585–589. <a href="https://bpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/c/571/files/2024/08/LoftusPalmer_ReconstructionAuto_JVLVB1974.pdf">PDF copy</a></li>
+    <li id="r4">Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., et al. (2023). Survey of hallucination in natural language generation. <em>ACM Computing Surveys, 55</em>(12), 1–38. <a href="https://doi.org/10.1145/3571730">doi.org/10.1145/3571730</a></li>
+    <li id="r5">Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). Why language models hallucinate. <a href="https://arxiv.org/abs/2509.04664">arXiv:2509.04664</a>. Summary and SimpleQA figures: <a href="https://openai.com/index/why-language-models-hallucinate/">OpenAI, 5 September 2025</a></li>
+    <li id="r6">Smith, A. L., Greaves, F., &amp; Panch, T. (2023). Hallucination or confabulation? Neuroanatomy as metaphor in large language models. <em>PLOS Digital Health, 2</em>(11), e0000388. <a href="https://doi.org/10.1371/journal.pdig.0000388">doi.org/10.1371/journal.pdig.0000388</a></li>
+    <li id="r7">Marinsek, N., Turner, B. O., Gazzaniga, M., &amp; Miller, M. B. (2014). Divergent hemispheric reasoning strategies: Reducing uncertainty versus resolving inconsistency. <em>Frontiers in Human Neuroscience, 8</em>, 839. <a href="https://doi.org/10.3389/fnhum.2014.00839">doi.org/10.3389/fnhum.2014.00839</a></li>
+    <li id="r8">Ericsson, K. A., &amp; Simon, H. A. (1980). Verbal reports as data. <em>Psychological Review, 87</em>(3), 215–251. <a href="https://doi.org/10.1037/0033-295X.87.3.215">doi.org/10.1037/0033-295X.87.3.215</a></li>
+    <li id="r9">Why the left brain / right brain myth will probably never die. <em>Psychology Today</em>. <a href="https://www.psychologytoday.com/us/blog/brain-myths/201206/why-the-left-brain-right-brain-myth-will-probably-never-die">psychologytoday.com</a></li>
+  </ol>
+</article>
+
+</body>
+</html>
