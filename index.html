@@ -1326,14 +1326,14 @@
             }
         }
 
-        /* ---------- ARTICLES LINKS NEAR THE TOP ---------- */
+        /* ---------- THINCORE LINKS NEAR THE TOP ---------- */
         .nav-actions {
             display: flex;
             align-items: center;
             gap: 0.6rem;
         }
 
-        .nav-articles {
+        .nav-project {
             font-family: var(--mono);
             font-size: 0.68rem;
             letter-spacing: 0.12em;
@@ -1347,7 +1347,7 @@
             transition: background 0.25s, color 0.25s;
         }
 
-        .nav-articles:hover {
+        .nav-project:hover {
             background: var(--accent);
             color: var(--bg);
         }
@@ -1359,7 +1359,7 @@
             align-items: center;
         }
 
-        .header-articles {
+        .header-project {
             position: relative;
             z-index: 1;
             padding: 2.75rem;
@@ -1367,13 +1367,13 @@
             border: 1px solid rgba(47, 88, 93, 0.22);
         }
 
-        .header-articles h2 {
+        .header-project h2 {
             font-size: clamp(1.6rem, 3vw, 2.2rem);
             color: var(--accent);
             margin-bottom: 0.9rem;
         }
 
-        .header-articles p {
+        .header-project p {
             color: #3a4038;
             max-width: 42ch;
             margin-bottom: 1.75rem;
@@ -1391,7 +1391,7 @@
                 grid-template-columns: 1fr;
             }
 
-            .header-articles {
+            .header-project {
                 padding: 2rem 1.5rem;
             }
 
@@ -1409,7 +1409,7 @@
                 gap: 0.4rem;
             }
 
-            .nav-articles,
+            .nav-project,
             .nav-cta {
                 font-size: 0.62rem;
                 letter-spacing: 0.06em;
@@ -1419,24 +1419,39 @@
         }
 
         @media print {
-            .header-articles,
-            .nav-articles {
+            .header-project,
+            .nav-project {
                 display: none;
             }
         }
 
-        /* ---------- ARTICLES PANEL ---------- */
-        .articles-panel {
-            display: grid;
-            grid-template-columns: 1fr 1.25fr;
-            gap: 3rem 4rem;
-            padding: 3.5rem;
+        /* ---------- THINCORE PANEL ---------- */
+        .header-project img {
+            display: block;
+            width: 210px;
+            height: auto;
             margin-bottom: 1.5rem;
+        }
+
+        .project-panel {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 3rem 4rem;
+            align-items: center;
+            padding: 3.5rem;
             background: var(--teal-field);
             border: 1px solid rgba(47, 88, 93, 0.22);
         }
 
-        .articles-panel h3 {
+        .project-panel img {
+            display: block;
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .project-panel h3 {
             font-family: var(--serif);
             font-size: clamp(1.6rem, 3vw, 2.2rem);
             font-weight: 400;
@@ -1445,49 +1460,41 @@
             margin-bottom: 1rem;
         }
 
-        .articles-panel p {
+        .project-panel p {
             color: #3a4038;
-            max-width: 38ch;
-            margin-bottom: 2rem;
+            max-width: 52ch;
+            margin-bottom: 1rem;
         }
 
-        .articles-panel ul {
-            list-style: none;
-            align-self: center;
-            border-top: 1px solid rgba(47, 88, 93, 0.3);
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem 1.75rem;
+            margin-top: 2rem;
         }
 
-        .articles-panel li {
-            border-bottom: 1px solid rgba(47, 88, 93, 0.3);
-        }
-
-        .articles-panel li a {
-            display: block;
-            padding: 1.1rem 0;
-            font-family: var(--serif);
-            font-size: 1.1rem;
-            line-height: 1.4;
-            color: var(--text);
-            text-decoration: none;
-            transition: color 0.25s;
-        }
-
-        .articles-panel li a:hover {
+        .project-links > a:not(.btn-project) {
             color: var(--accent);
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
+            font-weight: 500;
+            padding: 0.6rem 0;
             text-underline-offset: 4px;
         }
 
         @media (max-width: 768px) {
-            .articles-panel {
+            .project-panel {
                 grid-template-columns: 1fr;
                 gap: 2rem;
                 padding: 2rem 1.5rem;
             }
+
+            .project-panel img {
+                max-width: 260px;
+                margin: 0;
+            }
         }
 
-        .btn-articles {
+        .btn-project {
             display: inline-flex;
             align-items: center;
             gap: 0.9rem;
@@ -1505,38 +1512,38 @@
                 transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .btn-articles svg {
+        .btn-project svg {
             transition: transform 0.25s ease;
         }
 
-        .btn-articles:hover {
+        .btn-project:hover {
             background: transparent;
             color: var(--accent);
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(47, 88, 93, 0.16);
         }
 
-        .btn-articles:hover svg {
+        .btn-project:hover svg {
             transform: translateX(4px);
         }
 
-        .btn-articles:active {
+        .btn-project:active {
             transform: translateY(0);
         }
 
-        .btn-articles:focus-visible {
+        .btn-project:focus-visible {
             outline: 3px solid var(--accent-dim);
             outline-offset: 3px;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .btn-articles,
-            .btn-articles svg {
+            .btn-project,
+            .btn-project svg {
                 transition: none;
             }
 
-            .btn-articles:hover,
-            .btn-articles:hover svg {
+            .btn-project:hover,
+            .btn-project:hover svg {
                 transform: none;
             }
         }
@@ -1560,7 +1567,7 @@
             <li><a href="#writing">Writing</a></li>
         </ul>
         <div class="nav-actions">
-            <a class="nav-articles" href="articles.html">Articles</a>
+            <a class="nav-project" href="#thincore">ThinCore</a>
             <a class="nav-cta" href="#contact">Get in touch</a>
         </div>
     </nav>
@@ -1653,14 +1660,12 @@
                     <a href="mailto:arslan_es@icloud.com">Email →</a>
                 </div>
             </div>
-            <div class="header-articles fade fade-3">
-                <h2>Read my articles</h2>
-                <p>
-                    Why AI makes things up, why we treat chatbots like people, and what
-                    brains and language models really share.
-                </p>
-                <a href="articles.html" class="btn-articles">
-                    <span>Go to articles</span>
+            <div class="header-project fade fade-3">
+                <img src="img/thincore.webp" alt="ThinCore logo: a smiling apple core" width="794" height="600">
+                <h2>My project: ThinCore</h2>
+                <p>Big ideas, explained simply, in articles and on YouTube.</p>
+                <a href="https://thincore.thincore-reads.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn-project">
+                    <span>Visit ThinCore</span>
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14M13 6l6 6-6 6" />
@@ -1804,9 +1809,39 @@
             </div>
         </section>
 
+        <!-- THINCORE -->
+        <section id="thincore">
+            <p class="section-label">/ 03 — My Project</p>
+            <h2 class="reveal">Big ideas,<br><em>down to the core.</em></h2>
+            <div class="project-panel reveal">
+                <img src="img/thincore.webp" alt="ThinCore logo: a smiling apple core" width="794" height="600" loading="lazy">
+                <div>
+                    <h3>ThinCore</h3>
+                    <p>
+                        ThinCore is my own project: a website and YouTube channel that explain
+                        technology, business, psychology, and how we think in plain language.
+                    </p>
+                    <p>
+                        I approve every article before it goes live. Newer ones are written with
+                        AI assistance, and say so.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://thincore.thincore-reads.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn-project">
+                            <span>Read the articles</span>
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@thincoree" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- SPREADSHEETWEB WORK -->
         <section id="work">
-            <p class="section-label">/ 03 — SpreadsheetWeb Content Work</p>
+            <p class="section-label">/ 04 — SpreadsheetWeb Content Work</p>
             <h2 class="reveal">20 months. One product.<br>Every piece of content.</h2>
             <div class="card-grid reveal">
 
@@ -1872,7 +1907,7 @@
 
         <!-- FEATURED VIDEOS -->
         <section id="videos">
-            <p class="section-label">/ 04 — Featured Videos</p>
+            <p class="section-label">/ 05 — Featured Videos</p>
             <h2 class="reveal">Explaining technical products<br><em>to everyone else.</em></h2>
 
             <div class="video-grid reveal">
@@ -1995,7 +2030,7 @@
 
         <!-- AI & NLP -->
         <section id="ai">
-            <p class="section-label">/ 05 — AI &amp; NLP Work</p>
+            <p class="section-label">/ 06 — AI &amp; NLP Work</p>
             <h2 class="reveal">Language as data.<br><em>Data as language.</em></h2>
             <div class="reveal">
                 <div class="ai-block">
@@ -2027,7 +2062,7 @@
 
         <!-- CODE PROJECTS -->
         <section id="code">
-            <p class="section-label">/ 06 — Code Projects</p>
+            <p class="section-label">/ 07 — Code Projects</p>
             <h2 class="reveal">Building at the edge of<br><em>language and code.</em></h2>
             <div class="card-grid reveal">
                 <a class="card"
@@ -2050,29 +2085,8 @@
 
         <!-- WRITING -->
         <section id="writing">
-            <p class="section-label">/ 07 — Writing</p>
+            <p class="section-label">/ 08 — Writing</p>
             <h2 class="reveal">Writing about language,<br><em>linguistics, and data.</em></h2>
-            <div class="articles-panel reveal">
-                <div>
-                    <h3>Articles</h3>
-                    <p>
-                        Longer pieces on language, minds, and AI, with sources and
-                        diagrams, plus a beginner's guide to affiliate marketing.
-                    </p>
-                    <a href="articles.html" class="btn-articles">
-                        <span>Read my articles</span>
-                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14M13 6l6 6-6 6" />
-                        </svg>
-                    </a>
-                </div>
-                <ul>
-                    <li><a href="hallucination.html">Why AI makes things up, and why your brain does too</a></li>
-                    <li><a href="prediction-machine.html">The prediction machine: what brains and language models share, and what they don't</a></li>
-                    <li><a href="eliza-effect.html">The ELIZA effect: why we treat chatbots like people</a></li>
-                </ul>
-            </div>
             <div class="card-grid reveal">
                 <a class="card" href="https://lingdocs.medium.com" target="_blank" rel="noopener noreferrer">
                     <span class="card-arrow" aria-hidden="true">↗</span>
@@ -2090,7 +2104,7 @@
 
         <!-- CONTACT -->
         <section id="contact" class="contact">
-            <p class="section-label">/ 08 — Contact</p>
+            <p class="section-label">/ 09 — Contact</p>
             <h2 class="reveal">Let's talk.</h2>
             <p class="reveal">
                 Open to roles in content, communications, SEO, and AI data —
