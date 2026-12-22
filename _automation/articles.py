@@ -118,7 +118,7 @@ def publish(slug):
     mark = '<ul class="entries">\n'
     assert s.count(mark) == 1
     t, d = html.escape(meta['title']), html.escape(meta['dek'])
-    entry = f'''            <li>
+    entry = f'''            <li data-category="{meta['category']}">
                 <a class="entry" href="{slug}.html">
                     <span class="entry-art">
                         <svg viewBox="0 0 240 160" fill="none" stroke="#2f585d" stroke-width="2" aria-hidden="true">{meta['art']}</svg>
