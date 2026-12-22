@@ -1326,6 +1326,105 @@
             }
         }
 
+        /* ---------- ARTICLES LINKS NEAR THE TOP ---------- */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-articles {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            text-decoration: none;
+            padding: calc(0.55rem - 1px) 1.1rem;
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            white-space: nowrap;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .nav-articles:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        header {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem 4rem;
+            align-items: center;
+        }
+
+        .header-articles {
+            position: relative;
+            z-index: 1;
+            padding: 2.75rem;
+            background: var(--teal-field);
+            border: 1px solid rgba(47, 88, 93, 0.22);
+        }
+
+        .header-articles h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--accent);
+            margin-bottom: 0.9rem;
+        }
+
+        .header-articles p {
+            color: #3a4038;
+            max-width: 42ch;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 1024px) {
+            .nav,
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            header {
+                grid-template-columns: 1fr;
+            }
+
+            .header-articles {
+                padding: 2rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav {
+                gap: 0.75rem;
+            }
+
+            .nav-actions {
+                gap: 0.4rem;
+            }
+
+            .nav-articles,
+            .nav-cta {
+                font-size: 0.62rem;
+                letter-spacing: 0.06em;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+        }
+
+        @media print {
+            .header-articles,
+            .nav-articles {
+                display: none;
+            }
+        }
+
         /* ---------- ARTICLES PANEL ---------- */
         .articles-panel {
             display: grid;
@@ -1460,7 +1559,10 @@
             <li><a href="#code">Code</a></li>
             <li><a href="#writing">Writing</a></li>
         </ul>
-        <a class="nav-cta" href="#contact">Get in touch</a>
+        <div class="nav-actions">
+            <a class="nav-articles" href="articles.html">Articles</a>
+            <a class="nav-cta" href="#contact">Get in touch</a>
+        </div>
     </nav>
 
     <main id="main">
@@ -1550,6 +1652,20 @@
                     <a href="https://lingdocs.medium.com" target="_blank" rel="noopener noreferrer">Medium →</a>
                     <a href="mailto:arslan_es@icloud.com">Email →</a>
                 </div>
+            </div>
+            <div class="header-articles fade fade-3">
+                <h2>Read my articles</h2>
+                <p>
+                    Why AI makes things up, why we treat chatbots like people, and what
+                    brains and language models really share.
+                </p>
+                <a href="articles.html" class="btn-articles">
+                    <span>Go to articles</span>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                </a>
             </div>
         </header>
 
