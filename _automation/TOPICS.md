@@ -1,0 +1,52 @@
+# Topic list
+
+Ticked means drafted. Esra can add, remove or reorder anything here.
+
+- [x] Cognition: How to remember what you learn
+- [ ] Technology: What is an algorithm?
+- [ ] Business: What is a business model?
+- [ ] Psychology: What is confirmation bias, and how to notice it
+- [ ] Cognition: What is working memory?
+- [ ] Technology: What is the cloud, and where is it?
+- [ ] Business: How to run a meeting people don't dread
+- [ ] Psychology: Why we procrastinate, and how to start
+- [ ] Cognition: Why multitasking feels productive
+- [ ] Technology: How does encryption work?
+- [ ] Business: What is a value proposition?
+- [ ] Psychology: How habits form, and how to build one
+- [ ] Cognition: What is attention, and why does it wander?
+- [ ] Technology: How do search engines work?
+- [ ] Business: Fixed and variable costs explained
+- [ ] Psychology: What is the bystander effect?
+- [ ] Cognition: How we read: what your eyes and brain do with a page
+- [ ] Technology: How to make a strong password you can live with
+- [ ] Business: How to write a clear email
+- [ ] Psychology: What is motivation? Doing it for its own sake or for a reward
+- [ ] Cognition: What is cognitive load?
+- [ ] Technology: What is an API?
+- [ ] Business: What is supply and demand?
+- [ ] Psychology: What is the spotlight effect?
+- [ ] Cognition: How do we learn a second language?
+- [ ] Technology: What is machine learning?
+- [ ] Business: How to set goals a team can use
+- [ ] Psychology: Why first impressions stick
+- [ ] Cognition: Why names are so hard to remember
+- [ ] Technology: How does Wi-Fi work?
+- [ ] Business: What is a brand?
+- [ ] Psychology: What is the sunk cost fallacy?
+- [ ] Cognition: What is metacognition? Thinking about your own thinking
+- [ ] Technology: What is open source software?
+- [ ] Business: How to give feedback people can use
+- [ ] Psychology: How to disagree well
+- [ ] Cognition: How do we recognise faces?
+- [ ] Technology: How to back up your files
+- [ ] Business: What is a supply chain?
+- [ ] Psychology: What is empathy?
+- [ ] Cognition: Why time seems to speed up
+- [ ] Technology: What is a database?
+- [ ] Business: How to do simple market research
+- [ ] Psychology: Why choosing is hard when there are many options
+- [ ] Cognition: What are optical illusions telling us?
+- [ ] Technology: How does GPS know where you are?
+- [ ] Business: What is customer experience?
+- [ ] Psychology: What is social proof?
