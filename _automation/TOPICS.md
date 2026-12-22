@@ -3,7 +3,7 @@
 Ticked means drafted. Esra can add, remove or reorder anything here.
 
 - [x] Cognition: How to remember what you learn
-- [ ] Technology: What is an algorithm?
+- [x] Technology: What is an algorithm?
 - [ ] Business: What is a business model?
 - [ ] Psychology: What is confirmation bias, and how to notice it
 - [ ] Cognition: What is working memory?

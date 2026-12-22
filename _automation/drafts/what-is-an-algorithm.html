@@ -1,0 +1,85 @@
+<!--{
+"title": "What is an algorithm?",
+"dek": "It’s a set of steps for getting something done. You already use a few, and one of them can find a name among a million in 20 looks.",
+"category": "Technology",
+"art": "<rect x=\"84\" y=\"18\" width=\"72\" height=\"26\" fill=\"#2f585d\" stroke=\"none\"/><path d=\"M120 44v16M120 60l34 24-34 24-34-24z\"/><path d=\"M86 84H52v30M154 84h34v30M46 107l6 7 6-7M182 107l6 7 6-7\"/><rect x=\"26\" y=\"116\" width=\"52\" height=\"24\"/><rect x=\"162\" y=\"116\" width=\"52\" height=\"24\" fill=\"#2f585d\"/>"
+}-->
+<article class="wrap">
+  <h2>A guessing game</h2>
+  <p>A friend thinks of a whole number from 1 to 100. After each guess, they tell you “higher”, “lower” or “yes”. How do you find it quickly?</p>
+  <p>You could try 1, then 2, then 3, and need up to 100 guesses. Or you could always guess the middle of what’s left. Say the number is 42. You guess 50 (lower), 25 (higher), 37 (higher), 43 (lower), 40 (higher), 41 (higher), and then 42.</p>
+  <p>That took seven guesses, and with this method you’ll never need more than seven, whatever the number is. You’ve just followed an algorithm.</p>
+
+  <h2>So what is it?</h2>
+  <p>An algorithm is a set of clear steps that takes you from a starting point to a result. Three things separate it from a rough plan:</p>
+  <ul class="take">
+    <li><strong>It has an input and an output.</strong> In the game, the input is the range 1 to 100 and your friend’s answers. The output is the number.</li>
+    <li><strong>Each step is exact.</strong> “Guess the middle of what’s left” leaves nothing to interpret. “Guess something sensible” does.</li>
+    <li><strong>It stops.</strong> Each guess removes about half of the options, so you can’t go on for ever.</li>
+  </ul>
+  <p>People often compare algorithms to recipes. It’s a good start, but recipes say things like “season to taste”. A person can work with that. A computer needs to be told how much salt.</p>
+
+  <h2>Older than computers</h2>
+  <p>The word comes from a person. Muhammad ibn Musa al-Khwarizmi was a scholar who worked in Baghdad in the ninth century. When his book on calculating with Indian numerals was translated into Latin, his name became “Algoritmi”, and over time the name became the word.<sup><a href="#r1">1</a>,&nbsp;</sup><sup><a href="#r2">2</a></sup></p>
+  <p>The idea is older still. Around 300 BC, Euclid’s <em>Elements</em> described a way to find the largest number that divides two others exactly. Euclid may have been the first to discover it, or only the first to write it down.<sup><a href="#r3">3</a></sup></p>
+  <p>You can try it with a floor. Suppose it measures 48 by 18, and you want the largest square tiles that fit without cutting any. Keep taking the smaller number from the larger one: 48 and 18 become 30 and 18, then 12 and 18, then 12 and 6, then 6 and 6. When both numbers match, you have your answer: tiles of 6 by 6.</p>
+
+  <h2>Why the choice of steps matters</h2>
+  <p>Two algorithms can give the same answer and take very different amounts of work. The guessing game is a version of what programmers call binary search: look in the middle of a sorted list, throw away the half that can’t contain your item, and repeat.<sup><a href="#r4">4</a></sup></p>
+</article>
+
+<div class="wide">
+  <figure class="info">
+    <h3>Finding one name in a sorted list</h3>
+    <p class="sub">The most looks you could need with each method.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5;text-align:left">
+      <thead><tr style="color:var(--accent)"><th style="padding:0.7rem 0.7rem 0.7rem 0">Names in the list</th><th style="padding:0.7rem 0.7rem 0.7rem 0">One by one</th><th style="padding:0.7rem 0">Halving</th></tr></thead>
+      <tbody>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:0.7rem 0.7rem 0.7rem 0">100</td><td style="padding:0.7rem 0.7rem 0.7rem 0">100</td><td style="padding:0.7rem 0"><strong>7</strong></td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:0.7rem 0.7rem 0.7rem 0">1,000</td><td style="padding:0.7rem 0.7rem 0.7rem 0">1,000</td><td style="padding:0.7rem 0"><strong>10</strong></td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:0.7rem 0.7rem 0.7rem 0">1,000,000</td><td style="padding:0.7rem 0.7rem 0.7rem 0">1,000,000</td><td style="padding:0.7rem 0"><strong>20</strong></td></tr>
+      </tbody>
+    </table>
+    <figcaption>Each look halves what’s left, so doubling the list adds only one more look.</figcaption>
+  </figure>
+</div>
+
+<article class="wrap">
+  <p>There’s a catch. Halving only works if the list is already in order. If the names are jumbled, looking in the middle tells you nothing about which half to throw away. Choosing an algorithm means knowing what it needs, as well as how fast it is.</p>
+
+  <h2>What people mean by “the algorithm”</h2>
+  <p>When someone says “the algorithm showed me this video”, they usually mean a whole system: many algorithms working together to choose what appears on a screen.</p>
+  <p>Some of those steps aren’t written out by a person. In machine learning, people write an algorithm that learns from examples, and the learning produces the rules. That’s why it can be hard to say exactly why such a system made a particular choice, even for the people who built it.</p>
+
+  <h2>Can an algorithm be unfair?</h2>
+  <p>Yes, even when it follows its steps perfectly, because people choose the goal and the data.</p>
+  <p>In 2019, researchers studied a widely used tool in the United States that helped decide which patients got extra care. It predicted what each patient would cost, and used that to stand in for how ill they were. But less money was being spent on Black patients with the same level of need, so the tool ranked them as healthier than they were. When the researchers changed what it predicted, so that it no longer relied on cost, that bias in choosing who needed extra care went away.<sup><a href="#r5">5</a></sup></p>
+  <p>The US standards institute, NIST, makes a similar point about artificial intelligence: bias comes from people and institutions as well as from data, and nobody has to intend it.<sup><a href="#r6">6</a></sup></p>
+
+  <h2>Three questions worth asking</h2>
+  <p>You don’t need to read code to think clearly about an algorithm that affects you. Ask:</p>
+  <ul class="take">
+    <li><strong>What goes in?</strong> Which information does it use, and what does it leave out?</li>
+    <li><strong>What is it trying to achieve?</strong> “Most likely to be clicked” and “most useful to you” are different goals.</li>
+    <li><strong>What happens when it’s wrong?</strong> Can a person check the result and change it?</li>
+  </ul>
+
+  <h2>Where this explanation is simplified</h2>
+  <div class="limits">
+    <ul>
+      <li><strong>Computer scientists use stricter definitions</strong> than “a set of clear steps”, and they don’t all draw the line in the same place.</li>
+      <li><strong>Some algorithms use chance on purpose,</strong> so the same input can lead to a different path each time.</li>
+      <li><strong>Counting looks isn’t the same as measuring time.</strong> For a short list, checking one by one can be just as practical.</li>
+    </ul>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="r1">NPR (2026). How “algorithm” got its name from a 9th-century Persian mathematician. <a href="https://www.npr.org/2026/06/11/nx-s1-5848013/algorithm-word-week-etymology">npr.org</a></li>
+    <li id="r2">University of Melbourne (2024). Why are algorithms called algorithms? A brief history of the Persian polymath you’ve likely never heard of. <a href="https://findanexpert.unimelb.edu.au/news/81898-why-are-algorithms-called-algorithms">findanexpert.unimelb.edu.au</a></li>
+    <li id="r3">New Mexico State University. Euclid’s algorithm for the greatest common divisor. <a href="https://www.cs.nmsu.edu/historical-projects/Projects/25420120346Euclid-april-2012.pdf">Teaching project, PDF</a></li>
+    <li id="r4">Black, P. E. Binary search. <em>Dictionary of Algorithms and Data Structures</em>, NIST. <a href="https://xlinux.nist.gov/dads/HTML/binarySearch.html">xlinux.nist.gov</a></li>
+    <li id="r5">Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/31649194/">PubMed record</a></li>
+    <li id="r6">NIST (2022). There’s more to AI bias than biased data, NIST report highlights. <a href="https://www.nist.gov/news-events/news/2022/03/theres-more-ai-bias-biased-data-nist-report-highlights">nist.gov</a></li>
+  </ol>
+</article>
