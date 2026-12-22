@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#e7e4db" />
     <link rel="canonical" href="https://esraspages.github.io/" />
 
-    
+
     <!-- Social sharing (LinkedIn, X, Slack previews) -->
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Esra Arslan — Content, Language &amp; Data" />
@@ -1325,7 +1325,8 @@
                 content: '';
             }
         }
-                /* ARTICLES BUTTON */
+
+        /* ARTICLES BUTTON */
         .articles-cta {
             display: flex;
             justify-content: center;
@@ -1378,8 +1379,15 @@
             .btn-articles,
             .btn-articles svg {
                 transition: none;
+            }
+
+            .btn-articles:hover,
+            .btn-articles:hover svg {
+                transform: none;
+            }
+        }
+
     </style>
-    
 </head>
 
 <body>
@@ -1884,6 +1892,16 @@
                         concepts apply to real-world problems — from NLP to communication strategy.
                     </p>
                     <p class="card-meta">Linguistics · Language &amp; Technology · NLP</p>
+                </a>
+            </div>
+
+            <div class="articles-cta reveal">
+                <a href="articles.html" class="btn-articles">
+                    <span>Read my articles</span>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
                 </a>
             </div>
         </section>
