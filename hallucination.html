@@ -4,87 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why AI makes things up, and why your brain does too</title>
+<meta name="theme-color" content="#e7e4db">
+<link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f585d'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='50' fill='%23f1efe9' text-anchor='middle'%3EEA%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  --paper: #F3F5F7;
-  --card: #FFFFFF;
-  --ink: #17212B;
-  --muted: #55626F;
-  --line: #D3DAE1;
-  --human: #1E7F74;
-  --human-soft: #DDF0ED;
-  --model: #4A47C8;
-  --model-soft: #E4E3F8;
-  --invented: #B07A00;
-  --invented-soft: #FBEFD0;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #12181F;
-    --card: #1A222B;
-    --ink: #E8EDF2;
-    --muted: #9AA7B4;
-    --line: #2E3A46;
-    --human: #5CC7B8;
-    --human-soft: #17302D;
-    --model: #A3A1FF;
-    --model-soft: #25254A;
-    --invented: #F0BE55;
-    --invented-soft: #3A2E10;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-padding-top: 16px; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-}
-.wrap { max-width: 680px; margin: 0 auto; padding: 56px 22px 40px; }
-.wide { max-width: 920px; margin: 32px auto; padding: 0 22px; }
-h1 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(2.1rem, 6vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0 0 18px;
-}
-.dek { font-style: italic; color: var(--muted); font-size: 1.3rem; line-height: 1.45; margin: 0 0 14px; }
-.byline { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 0 0 40px; }
-h2 { font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; margin: 44px 0 10px; }
-p { margin: 0 0 1.1em; }
-sup { font-family: var(--sans); font-size: 0.7em; }
-sup a { color: var(--model); text-decoration: none; }
-a { color: var(--model); }
-a:focus-visible { outline: 3px solid var(--model); outline-offset: 2px; border-radius: 2px; }
-
-/* Infographic shell */
-figure.info {
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 26px 26px 20px;
-  font-family: var(--sans);
-}
-figure.info h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
-figure.info .sub { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-
 /* Infographic 1: split brain flow */
 .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .lane { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
 .step {
-  border-radius: 10px;
+  border-radius: 2px;
   padding: 12px 14px;
   font-size: 0.95rem;
   line-height: 1.4;
@@ -101,7 +32,7 @@ figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--mute
   margin-top: 22px;
   border: 2px dashed var(--invented);
   background: var(--invented-soft);
-  border-radius: 12px;
+  border-radius: 2px;
   padding: 16px 18px;
   font-size: 0.98rem;
   line-height: 1.5;
@@ -112,8 +43,8 @@ figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--mute
 .bars { display: grid; gap: 9px; }
 .bar-row { display: grid; grid-template-columns: 96px 1fr 56px; align-items: center; gap: 12px; font-size: 0.93rem; }
 .bar-row .lab { color: var(--ink); }
-.track { background: color-mix(in srgb, var(--line) 55%, transparent); border-radius: 6px; height: 26px; overflow: hidden; }
-.fill { height: 100%; border-radius: 6px; background: var(--human); }
+.track { background: color-mix(in srgb, var(--line) 55%, transparent); border-radius: 2px; height: 26px; overflow: hidden; }
+.fill { height: 100%; border-radius: 2px; background: var(--human); }
 .fill.hot { background: var(--invented); }
 .fill.m { background: var(--model); }
 .bar-row .val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -123,18 +54,13 @@ figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--mute
 /* Stacked bars */
 .stack-block { margin-bottom: 18px; }
 .stack-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
-.stack { display: flex; height: 44px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.stack { display: flex; height: 44px; border-radius: 2px; overflow: hidden; border: 1px solid var(--line); }
 .seg { display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 600; color: #fff; min-width: 0; overflow: hidden; white-space: nowrap; }
-.seg.ok { background: #2F6F4F; }
-.seg.err { background: #A33A3A; }
-.seg.abs { background: #5E6B78; }
-@media (prefers-color-scheme: dark) {
-  .seg.ok { background: #3C8F66; }
-  .seg.err { background: #C25A5A; }
-  .seg.abs { background: #6E7C89; }
-}
+.seg.ok { background: #2f585d; }
+.seg.err { background: #9a4a35; }
+.seg.abs { background: #6b6a5f; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
-.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 
 /* Compare table */
 .cmp { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 0; font-size: 0.93rem; line-height: 1.45; }
@@ -143,30 +69,9 @@ figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--mute
 .cmp .head.h { color: var(--human); }
 .cmp .head.m { color: var(--model); }
 .cmp .rl { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
-.cmp .both { grid-column: 2 / 4; background: var(--invented-soft); border-radius: 8px; border-top: 0; margin: 6px 0; }
-
-/* Lists + references */
-ul.take { padding-left: 1.2em; margin: 0 0 1.1em; }
-ul.take li { margin-bottom: 0.6em; }
-.limits {
-  font-family: var(--sans);
-  font-size: 0.97rem;
-  line-height: 1.55;
-  border-left: 4px solid var(--invented);
-  background: var(--card);
-  border-radius: 0 10px 10px 0;
-  padding: 16px 20px;
-  margin: 8px 0 28px;
-}
-.limits ul { margin: 8px 0 0; padding-left: 1.1em; }
-.limits li { margin-bottom: 6px; }
-ol.refs { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--muted); padding-left: 1.3em; }
-ol.refs li { margin-bottom: 8px; }
-ol.refs a { word-break: break-word; }
+.cmp .both { grid-column: 2 / 4; background: var(--invented-soft); border-radius: 2px; border-top: 0; margin: 6px 0; }
 
 @media (max-width: 640px) {
-  body { font-size: 1.0625rem; }
-  figure.info { padding: 20px 16px 16px; }
   .flow { grid-template-columns: 1fr; gap: 18px; }
   .two { grid-template-columns: 1fr; gap: 24px; }
   .bar-row { grid-template-columns: 78px 1fr 48px; gap: 8px; }
@@ -178,13 +83,20 @@ ol.refs a { word-break: break-word; }
   .cmp .h-cell::before { content: "Human: "; font-weight: 600; color: var(--human); }
   .cmp .m-cell::before { content: "Model: "; font-weight: 600; color: var(--model); }
 }
-.back { display: inline-block; margin-bottom: 24px; font-family: var(--sans); font-size: 0.95rem; text-decoration: none; }
 </style>
+<link rel="stylesheet" href="article.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <a class="nav-brand" href="index.html">Esra <span>Arslan</span></a>
+  <a class="back" href="articles.html">← Articles</a>
+</nav>
+
+<main id="main">
 
 <article class="wrap">
-  <a class="back" href="articles.html">← Articles</a>
   <h1>Why AI makes things up, and why your brain does too</h1>
   <p class="dek">A split-brain patient, a film of a car crash, and a chatbot all do the same awkward thing: they answer confidently when they don’t actually know.</p>
   <p class="byline">By Esra Arslan</p>
@@ -283,9 +195,9 @@ ol.refs a { word-break: break-word; }
       </div>
     </div>
     <div class="legend">
-      <span><i style="background:#2F6F4F"></i>Right answer</span>
-      <span><i style="background:#A33A3A"></i>Confidently wrong</span>
-      <span><i style="background:#5E6B78"></i>Said “I don’t know” (1% for o4-mini)</span>
+      <span><i style="background:#2f585d"></i>Right answer</span>
+      <span><i style="background:#9a4a35"></i>Confidently wrong</span>
+      <span><i style="background:#6b6a5f"></i>Said “I don’t know” (1% for o4-mini)</span>
     </div>
     <figcaption>SimpleQA figures as reported in OpenAI’s write-up of Kalai et al. (2025), drawn from the GPT-5 system card. Vendor-reported, single benchmark.<sup><a href="#r5">5</a></sup></figcaption>
   </figure>
@@ -305,7 +217,7 @@ ol.refs a { word-break: break-word; }
       <div class="head"></div><div class="head h">Human confabulation</div><div class="head m">Model hallucination</div>
       <div class="both"><strong>In common:</strong> a fluent, plausible, confident answer where the honest answer would be “I don’t know.”</div>
       <div class="rl">Trigger</div>
-      <div class="h-cell">The speaking system lacks the information (the snow scene), or memory is reshaped by a later question.<sup><a href="#r1">1</a></sup><sup><a href="#r3">3</a></sup></div>
+      <div class="h-cell">The speaking system lacks the information (the snow scene), or memory is reshaped by a later question.<sup><a href="#r1">1</a>,&nbsp;</sup><sup><a href="#r3">3</a></sup></div>
       <div class="m-cell">A question whose answer can’t be predicted from patterns in the training text, such as an arbitrary fact.<sup><a href="#r5">5</a></sup></div>
       <div class="rl">Where the story comes from</div>
       <div class="h-cell">Prior theories about why people act as they do, plus whatever context is available.<sup><a href="#r2">2</a></sup></div>
@@ -315,7 +227,7 @@ ol.refs a { word-break: break-word; }
       <div class="m-cell">Benchmarks that score a guess above an honest abstention.<sup><a href="#r5">5</a></sup></div>
       <div class="rl">Best-fitting name</div>
       <div class="h-cell">Confabulation.</div>
-      <div class="m-cell">Called “hallucination” in the literature; “confabulation” proposed as more accurate.<sup><a href="#r4">4</a></sup><sup><a href="#r6">6</a></sup></div>
+      <div class="m-cell">Called “hallucination” in the literature; “confabulation” proposed as more accurate.<sup><a href="#r4">4</a>,&nbsp;</sup><sup><a href="#r6">6</a></sup></div>
     </div>
     <figcaption>This comparison is a synthesis of the cited sources. The sources describe each side; none of them claims the two share a mechanism.</figcaption>
   </figure>
@@ -354,6 +266,17 @@ ol.refs a { word-break: break-word; }
     <li id="r9">Why the left brain / right brain myth will probably never die. <em>Psychology Today</em>. <a href="https://www.psychologytoday.com/us/blog/brain-myths/201206/why-the-left-brain-right-brain-myth-will-probably-never-die">psychologytoday.com</a></li>
   </ol>
 </article>
+
+</main>
+
+<footer>
+    <p>Esra Arslan · Malta · 2026</p>
+    <nav aria-label="Elsewhere">
+        <a href="index.html#contact">Contact</a>
+        <a href="https://lingdocs.medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
+        <a href="https://linkedin.com/in/arslanes" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+</footer>
 
 </body>
 </html>

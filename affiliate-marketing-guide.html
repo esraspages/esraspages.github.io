@@ -5,21 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How Websites Get Paid for Recommending Things (And How You Can Too)</title>
 <meta name="claude:search" content="An evergreen beginner's guide to affiliate marketing. Explains who is involved, how tracked links and commissions work, and the main payment models. Includes a money-flow infographic, a comparison table and an earnings calculator. Also known as a how-to on earning commission from recommendations.">
+<meta name="theme-color" content="#e7e4db">
+<link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f585d'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='50' fill='%23f1efe9' text-anchor='middle'%3EEA%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f9fb;--ink:#14202b;--mute:#52616f;--card:#ffffff;--line:#d9e2ea;--teal:#0e7c86;--amber:#e8a317;--tint:#e6f3f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1820;--ink:#e8eef3;--mute:#9fb0be;--card:#16222d;--line:#2a3b49;--teal:#4cc3cd;--amber:#f2b84b;--tint:#16303a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1820;--ink:#e8eef3;--mute:#9fb0be;--card:#16222d;--line:#2a3b49;--teal:#4cc3cd;--amber:#f2b84b;--tint:#16303a;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
-h1{font:700 clamp(30px,6vw,46px)/1.12 Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
-h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;margin:48px 0 12px}
-.sub{color:var(--mute);font-size:19px;margin:0 0 28px}
-p{margin:0 0 16px;max-width:68ch}
+/* Names used by the figure, table and calculator. */
+:root{--mute:var(--text-muted);--teal:var(--accent);--amber:var(--warn);--tint:var(--human-soft)}
 .lead{font-size:19px}
-blockquote{margin:36px 0;padding:6px 0 6px 20px;border-left:4px solid var(--amber);font:italic 600 24px/1.35 Georgia,serif}
-.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0}
+blockquote{margin:36px 0;padding:6px 0 6px 20px;border-left:4px solid var(--amber);font:italic 400 26px/1.35 var(--serif)}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px;margin:20px 0}
 .fig svg{width:100%;height:auto;display:block}
 .fig figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 .scroll{overflow-x:auto}
@@ -27,23 +24,31 @@ table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card)
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
 th{background:var(--tint)}
 ul{padding-left:22px;margin:0 0 16px}li{margin-bottom:8px}
-.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:0;padding:20px;margin:20px 0}
 .row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:16px}
 .row label{font-weight:600}.row output{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700}
 .row input{grid-column:1/-1;width:100%;accent-color:var(--teal)}
-.res{background:var(--tint);border-radius:10px;padding:16px;display:flex;flex-wrap:wrap;gap:8px 28px}
-.res b{display:block;font:700 30px/1.1 Georgia,serif;color:var(--teal)}
+.res{background:var(--tint);border-radius:0;padding:16px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.res b{display:block;font:400 32px/1.1 var(--serif);color:var(--teal)}
 .res span{font-size:14px;color:var(--mute)}
 .note{font-size:14px;color:var(--mute)}
 .pairs{display:grid;gap:10px}
-.back{display:inline-block;margin-bottom:24px;color:var(--teal);text-decoration:none}
+@media (max-width:640px){.fig{overflow-x:auto}.fig svg{width:560px}}
 </style>
+<link rel="stylesheet" href="article.css">
 </head>
 <body>
-<main>
-<a class="back" href="articles.html">← Articles</a>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <a class="nav-brand" href="index.html">Esra <span>Arslan</span></a>
+  <a class="back" href="articles.html">← Articles</a>
+</nav>
+
+<main id="main">
+<div class="wrap">
 <h1>How Websites Get Paid for Recommending Things (And How You Can Too)</h1>
-<p class="sub">A plain-English guide to commissions, tracking, and building a site readers trust.</p>
+<p class="dek">A plain-English guide to commissions, tracking, and building a site readers trust.</p>
 
 <p class="lead">You’ve probably clicked an affiliate link this week without noticing. The “best laptops under $800” list, the newsletter recommending a tool, the creator’s “link in bio”: plenty of them earn a cut when you buy. That’s affiliate marketing, and it’s been quietly running the web for decades.</p>
 
@@ -51,10 +56,10 @@ ul{padding-left:22px;margin:0 0 16px}li{margin-bottom:8px}
 <p>There are three sides to every deal. The <b>merchant</b> sells something and wants customers. The <b>affiliate</b>, whether a blogger, reviewer, or creator, recommends it to an audience. The <b>customer</b> clicks a special link and buys. Often a network sits in the middle to track clicks and handle payments.</p>
 
 <h2>How the money moves</h2>
-<figure class="fig">
+<figure class="fig" tabindex="0">
 <svg viewBox="0 0 640 170" role="img" aria-label="Flow: affiliate publishes a tracked link, reader clicks, cookie records the source, customer buys, merchant pays commission">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
-<g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" text-anchor="middle" fill="var(--ink)">
+<g font-family="DM Sans,-apple-system,Segoe UI,sans-serif" font-size="13" text-anchor="middle" fill="var(--ink)">
 <rect x="6" y="40" width="130" height="64" rx="10" fill="var(--tint)" stroke="var(--teal)"/><text x="71" y="68" font-weight="700">1. Affiliate</text><text x="71" y="88">posts a tracked link</text>
 <rect x="176" y="40" width="130" height="64" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="241" y="68" font-weight="700">2. Reader</text><text x="241" y="88">clicks the link</text>
 <rect x="346" y="40" width="130" height="64" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="411" y="68" font-weight="700">3. Customer</text><text x="411" y="88">buys or signs up</text>
@@ -108,7 +113,17 @@ ul{padding-left:22px;margin:0 0 16px}li{margin-bottom:8px}
 
 <h2>So, is it worth it?</h2>
 <p>It’s slow at first. Rankings and trust take months to build. But one useful, well-kept page can keep earning for years. Think of it as running a small content business, not finding a shortcut.</p>
+</div>
 </main>
+
+<footer>
+    <p>Esra Arslan · Malta · 2026</p>
+    <nav aria-label="Elsewhere">
+        <a href="index.html#contact">Contact</a>
+        <a href="https://lingdocs.medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
+        <a href="https://linkedin.com/in/arslanes" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+</footer>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};

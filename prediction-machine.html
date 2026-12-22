@@ -4,92 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The prediction machine: what brains and language models share, and what they don’t</title>
+<meta name="theme-color" content="#e7e4db">
+<link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f585d'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='50' fill='%23f1efe9' text-anchor='middle'%3EEA%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  --paper: #F3F5F7;
-  --card: #FFFFFF;
-  --ink: #17212B;
-  --muted: #55626F;
-  --line: #D3DAE1;
-  --human: #1E7F74;
-  --human-soft: #DDF0ED;
-  --model: #4A47C8;
-  --model-soft: #E4E3F8;
-  --warn: #B07A00;
-  --warn-soft: #FBEFD0;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #12181F;
-    --card: #1A222B;
-    --ink: #E8EDF2;
-    --muted: #9AA7B4;
-    --line: #2E3A46;
-    --human: #5CC7B8;
-    --human-soft: #17302D;
-    --model: #A3A1FF;
-    --model-soft: #25254A;
-    --warn: #F0BE55;
-    --warn-soft: #3A2E10;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-}
-.wrap { max-width: 680px; margin: 0 auto; padding: 56px 22px 40px; }
-.wide { max-width: 920px; margin: 32px auto; padding: 0 22px; }
-h1 {
-  font-weight: 600;
-  font-size: clamp(2.05rem, 6vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 18px;
-}
-.dek { font-style: italic; color: var(--muted); font-size: 1.3rem; line-height: 1.45; margin: 0 0 14px; }
-.byline { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 0 0 40px; }
-h2 { font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; margin: 44px 0 10px; }
-p { margin: 0 0 1.1em; }
-sup { font-family: var(--sans); font-size: 0.7em; }
-sup a, a { color: var(--model); }
-sup a { text-decoration: none; }
-a:focus-visible { outline: 3px solid var(--model); outline-offset: 2px; border-radius: 2px; }
-
-figure.info {
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 26px 26px 20px;
-  font-family: var(--sans);
-}
-figure.info h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
-figure.info .sub { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-
 /* Graphic 1: prediction loop */
 .loopgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
 .stackdiag { display: grid; grid-template-columns: 1fr; gap: 0; }
-.layer { border: 1.5px solid var(--model); background: var(--model-soft); border-radius: 12px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.4; }
+.layer { border: 1.5px solid var(--model); background: var(--model-soft); border-radius: 2px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.4; }
 .layer b { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
 .layer.low { border-color: var(--human); background: var(--human-soft); }
 .flows { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 4px; font-size: 0.88rem; line-height: 1.35; }
-.flows div { padding: 8px 10px; border-radius: 8px; text-align: center; }
+.flows div { padding: 8px 10px; border-radius: 2px; text-align: center; }
 .flows .dn { color: var(--model); border: 1.5px dashed var(--model); }
 .flows .up { color: var(--warn); border: 1.5px dashed var(--warn); }
 .flows span { display: block; font-size: 1.15rem; line-height: 1.1; }
 .cases { display: grid; gap: 12px; }
-.case { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.45; }
+.case { border: 1px solid var(--line); border-radius: 2px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.45; }
 .case b { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 3px; color: var(--muted); }
 
 /* Graphic 2: timeline */
@@ -110,20 +44,20 @@ figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--mute
 
 /* Graphic 3: shared principles */
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.pcard { border: 1.5px solid var(--human); background: var(--human-soft); border-radius: 12px; padding: 14px 15px; font-size: 0.93rem; line-height: 1.45; }
+.pcard { border: 1.5px solid var(--human); background: var(--human-soft); border-radius: 2px; padding: 14px 15px; font-size: 0.93rem; line-height: 1.45; }
 .pcard b { display: block; font-size: 1rem; margin-bottom: 4px; }
-.note { margin-top: 16px; border: 1.5px dashed var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.45; }
+.note { margin-top: 16px; border: 1.5px dashed var(--warn); background: var(--warn-soft); border-radius: 2px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.45; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 16px; font-size: 0.93rem; }
 .facts div b { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
 /* Graphic 4: prediction horizon */
 .sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--serif); font-size: 1.15rem; margin-bottom: 4px; }
-.sentence .w { padding: 3px 9px; border-radius: 6px; background: color-mix(in srgb, var(--line) 50%, transparent); }
-.sentence .g { padding: 3px 11px; border-radius: 6px; border: 2px dashed var(--model); color: var(--model); font-weight: 600; }
+.sentence .w { padding: 3px 9px; border-radius: 2px; background: color-mix(in srgb, var(--line) 50%, transparent); }
+.sentence .g { padding: 3px 11px; border-radius: 2px; border: 2px dashed var(--model); color: var(--model); font-weight: 600; }
 .sentence-note { font-size: 0.82rem; color: var(--muted); margin: 0 0 22px; }
 .hz { display: grid; grid-template-columns: 74px repeat(8, 1fr); gap: 5px; align-items: center; font-size: 0.8rem; }
 .hz .rowlab { font-weight: 600; font-size: 0.85rem; }
-.hz .cell { height: 34px; border-radius: 6px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.78rem; }
+.hz .cell { height: 34px; border-radius: 2px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.78rem; }
 .hz .head { text-align: center; color: var(--muted); font-size: 0.78rem; }
 .hz .m { background: var(--model); border-color: var(--model); color: #fff; font-weight: 600; }
 .hz .b1 { background: var(--human); border-color: var(--human); color: #fff; font-weight: 600; }
@@ -135,7 +69,7 @@ figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--mute
 
 /* Graphic 5: scorecard */
 .score { display: grid; gap: 10px; }
-.srow { display: grid; grid-template-columns: 150px 1fr; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; align-items: start; }
+.srow { display: grid; grid-template-columns: 150px 1fr; gap: 14px; border: 1px solid var(--line); border-radius: 2px; padding: 12px 14px; align-items: start; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
 .chip.ok { background: var(--human-soft); color: var(--human); }
 .chip.dis { background: var(--warn-soft); color: var(--warn); }
@@ -143,34 +77,31 @@ figure.info figcaption { margin-top: 18px; font-size: 0.82rem; color: var(--mute
 .srow .claim { font-size: 0.95rem; line-height: 1.45; }
 .srow .src { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
-ul.take { padding-left: 1.2em; margin: 0 0 1.1em; }
-ul.take li { margin-bottom: 0.6em; }
-.limits { font-family: var(--sans); font-size: 0.97rem; line-height: 1.55; border-left: 4px solid var(--warn); background: var(--card); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 8px 0 28px; }
-.limits ul { margin: 8px 0 0; padding-left: 1.1em; }
-.limits li { margin-bottom: 6px; }
-ol.refs { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--muted); padding-left: 1.3em; }
-ol.refs li { margin-bottom: 8px; }
-ol.refs a { word-break: break-word; }
-
 @media (max-width: 680px) {
-  body { font-size: 1.0625rem; }
-  figure.info { padding: 20px 16px 16px; }
   .loopgrid { grid-template-columns: 1fr; gap: 20px; }
   .three { grid-template-columns: 1fr; }
   .srow { grid-template-columns: 1fr; gap: 8px; }
-  .hz { grid-template-columns: 54px repeat(8, 1fr); gap: 3px; }
+  .hz { grid-template-columns: 64px repeat(8, 1fr); gap: 3px; }
+  .hz .rowlab { font-size: 0.8rem; line-height: 1.3; }
   .hz .cell { height: 30px; font-size: 0.68rem; }
   .hz .head { font-size: 0.68rem; }
-  .hzlab { margin-left: 59px; }
+  .hzlab { margin-left: 67px; }
   .tl li { grid-template-columns: 1fr; gap: 0; }
 }
-.back { display: inline-block; margin-bottom: 24px; font-family: var(--sans); font-size: 0.95rem; text-decoration: none; }
 </style>
+<link rel="stylesheet" href="article.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <a class="nav-brand" href="index.html">Esra <span>Arslan</span></a>
+  <a class="back" href="articles.html">← Articles</a>
+</nav>
+
+<main id="main">
 
 <article class="wrap">
-  <a class="back" href="articles.html">← Articles</a>
   <h1>The prediction machine: what brains and language models share, and what they don’t</h1>
   <p class="dek">Both are said to work by guessing what comes next. It’s a useful idea, and a lot less settled than it sounds.</p>
   <p class="byline">By Esra Arslan</p>
@@ -274,7 +205,7 @@ ol.refs a { word-break: break-word; }
       <li class="idea"><span class="yr">2013</span><span><span class="tag">Idea</span>The brain as a “prediction machine” (Clark).<sup><a href="#r4">4</a></sup></span></li>
       <li class="ch"><span class="yr">2020</span><span><span class="tag">Challenge</span>Predictive processing called premature as a unifying theory (Litwin &amp; Miłkowski).<sup><a href="#r11">11</a></sup></span></li>
       <li class="ev"><span class="yr">2021</span><span><span class="tag">Evidence</span>Better next-word predictors fit brain recordings better (Schrimpf et al.).<sup><a href="#r6">6</a></sup></span></li>
-      <li class="ev"><span class="yr">2022</span><span><span class="tag">Evidence</span>Shared principles and partial convergence (Goldstein et al.; Caucheteux &amp; King).<sup><a href="#r5">5</a></sup><sup><a href="#r7">7</a></sup></span></li>
+      <li class="ev"><span class="yr">2022</span><span><span class="tag">Evidence</span>Shared principles and partial convergence (Goldstein et al.; Caucheteux &amp; King).<sup><a href="#r5">5</a>,&nbsp;</sup><sup><a href="#r7">7</a></sup></span></li>
       <li class="ev"><span class="yr">2023</span><span><span class="tag">Evidence</span>Hierarchical, long-range predictions, up to about eight words (Caucheteux et al.).<sup><a href="#r8">8</a></sup></span></li>
       <li class="ch"><span class="yr">2024</span><span><span class="tag">Challenge</span>Model-brain fit may reflect feature discovery, not prediction (Antonello &amp; Huth).<sup><a href="#r9">9</a></sup></span></li>
       <li class="ch"><span class="yr">2026</span><span><span class="tag">Challenge</span>Pre-word signal reappears in systems that can’t predict (Schönmann et al., via a commentary).<sup><a href="#r10">10</a></sup></span></li>
@@ -294,15 +225,15 @@ ol.refs a { word-break: break-word; }
     <div class="score">
       <div class="srow">
         <div><span class="chip ok"><span aria-hidden="true">✓</span> Well supported</span></div>
-        <div class="claim">Words that clash with their sentence produce a distinct brain response about 400 ms later, and its size tracks how expected the word was.<span class="src">Kutas &amp; Hillyard (1980, 1984)<sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup></span></div>
+        <div class="claim">Words that clash with their sentence produce a distinct brain response about 400 ms later, and its size tracks how expected the word was.<span class="src">Kutas &amp; Hillyard (1980, 1984)<sup><a href="#r1">1</a>,&nbsp;</sup><sup><a href="#r2">2</a></sup></span></div>
       </div>
       <div class="srow">
         <div><span class="chip ok"><span aria-hidden="true">✓</span> Well supported</span></div>
-        <div class="claim">Language models that predict the next word better also fit brain recordings better (partially).<span class="src">Schrimpf et al. (2021); Caucheteux &amp; King (2022)<sup><a href="#r6">6</a></sup><sup><a href="#r7">7</a></sup></span></div>
+        <div class="claim">Language models that predict the next word better also fit brain recordings better (partially).<span class="src">Schrimpf et al. (2021); Caucheteux &amp; King (2022)<sup><a href="#r6">6</a>,&nbsp;</sup><sup><a href="#r7">7</a></sup></span></div>
       </div>
       <div class="srow">
         <div><span class="chip dis"><span aria-hidden="true">≠</span> Contested</span></div>
-        <div class="claim">The brain predicts upcoming words before they arrive.<span class="src">Supported by Goldstein et al. (2022); challenged by Schönmann et al. (2026), as reported in a commentary<sup><a href="#r5">5</a></sup><sup><a href="#r10">10</a></sup></span></div>
+        <div class="claim">The brain predicts upcoming words before they arrive.<span class="src">Supported by Goldstein et al. (2022); challenged by Schönmann et al. (2026), as reported in a commentary<sup><a href="#r5">5</a>,&nbsp;</sup><sup><a href="#r10">10</a></sup></span></div>
       </div>
       <div class="srow">
         <div><span class="chip dis"><span aria-hidden="true">≠</span> Contested</span></div>
@@ -310,7 +241,7 @@ ol.refs a { word-break: break-word; }
       </div>
       <div class="srow">
         <div><span class="chip dis"><span aria-hidden="true">≠</span> Contested</span></div>
-        <div class="claim">Predictive processing unifies perception, action and cognition.<span class="src">Clark (2013) for; Litwin &amp; Miłkowski (2020, 2022) against<sup><a href="#r4">4</a></sup><sup><a href="#r11">11</a></sup><sup><a href="#r12">12</a></sup></span></div>
+        <div class="claim">Predictive processing unifies perception, action and cognition.<span class="src">Clark (2013) for; Litwin &amp; Miłkowski (2020, 2022) against<sup><a href="#r4">4</a>,&nbsp;</sup><sup><a href="#r11">11</a>,&nbsp;</sup><sup><a href="#r12">12</a></sup></span></div>
       </div>
       <div class="srow">
         <div><span class="chip op"><span aria-hidden="true">?</span> Open question</span></div>
@@ -326,15 +257,15 @@ ol.refs a { word-break: break-word; }
   <ul class="take">
     <li><strong>Shared goal doesn’t mean shared machinery.</strong> Brains and language models both seem to be tuned to anticipate what comes next, and that part is measurable. Whether they do it the same way is the open question.</li>
     <li><strong>Ask which claim is being made.</strong> “Models predict brain activity” is well supported. “Therefore the brain is a language model” is a much bigger step, and the literature is still arguing about it.</li>
-    <li><strong>Watch the correlational trap.</strong> A strong match between two systems can come from shared structure in the data, not shared computation.<sup><a href="#r9">9</a></sup><sup><a href="#r10">10</a></sup></li>
+    <li><strong>Watch the correlational trap.</strong> A strong match between two systems can come from shared structure in the data, not shared computation.<sup><a href="#r9">9</a>,&nbsp;</sup><sup><a href="#r10">10</a></sup></li>
   </ul>
 
   <h2>Limits of the evidence</h2>
   <div class="limits">
     These are the places where a careful reader should push back.
     <ul>
-      <li><strong>The 2026 reanalysis is cited second-hand,</strong> through an <em>eLife</em> commentary by Antonello, not the Schönmann et al. paper itself. Read the original before leaning on it. Antonello also co-authored the 2024 critique above, so the two views are not independent.<sup><a href="#r9">9</a></sup><sup><a href="#r10">10</a></sup></li>
-      <li><strong>Brain-model comparisons rest on a few specific datasets,</strong> such as one podcast or about 26 minutes of stories, so results may not generalize to all language.<sup><a href="#r5">5</a></sup><sup><a href="#r8">8</a></sup></li>
+      <li><strong>The 2026 reanalysis is cited second-hand,</strong> through an <em>eLife</em> commentary by Antonello, not the Schönmann et al. paper itself. Read the original before leaning on it. Antonello also co-authored the 2024 critique above, so the two views are not independent.<sup><a href="#r9">9</a>,&nbsp;</sup><sup><a href="#r10">10</a></sup></li>
+      <li><strong>Brain-model comparisons rest on a few specific datasets,</strong> such as one podcast or about 26 minutes of stories, so results may not generalize to all language.<sup><a href="#r5">5</a>,&nbsp;</sup><sup><a href="#r8">8</a></sup></li>
       <li><strong>The “eight words ahead” figure</strong> comes from analyses that assume predictive coding theory, so it’s evidence within that framework, not a neutral measurement.<sup><a href="#r8">8</a></sup></li>
       <li><strong>Bender and Koller</strong> is a position paper arguing on theoretical grounds, not an experiment, and other researchers disagree.<sup><a href="#r13">13</a></sup></li>
       <li><strong>“Prediction” means different things.</strong> In a language model it’s a probability over the next word; in neuroscience it covers many kinds of expectation. The shared word can hide real differences.</li>
@@ -358,6 +289,17 @@ ol.refs a { word-break: break-word; }
     <li id="r13">Bender, E. M., &amp; Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of data. <em>Proceedings of ACL 2020</em>, 5185–5198. <a href="https://doi.org/10.18653/v1/2020.acl-main.463">doi.org/10.18653/v1/2020.acl-main.463</a></li>
   </ol>
 </article>
+
+</main>
+
+<footer>
+    <p>Esra Arslan · Malta · 2026</p>
+    <nav aria-label="Elsewhere">
+        <a href="index.html#contact">Contact</a>
+        <a href="https://lingdocs.medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
+        <a href="https://linkedin.com/in/arslanes" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+</footer>
 
 </body>
 </html>
